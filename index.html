@@ -86,7 +86,7 @@ th,td[style*="color:#7f8c8d"]{color:#000!important}
     <select id="workoutSelector" onchange="changeWorkout(this.value)">
         <option value="schedaA">Scheda A: Multifrequenza Standard</option>
         <option value="schedaB">Scheda B: Multifrequenza V-Athlete</option>
-        <option value="schedaC">Scheda C: Programma 4 Settimane (Con esercizi alternativi senza macchinari)</option>
+        <option value="schedaC">Scheda C: Programma 4 Settimane REA</option>
     </select>
 </div>
 
@@ -333,7 +333,7 @@ const allWorkouts = {
                warm: "Warm-up",
                 ex: [
                 ["1 - Affondi alternati indietro con manubri", "3 x 10-12/lato", "IMG/Affondialternati.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lunge.html"], 
-                ["2 - Squat bulgari con manubri", "3 x 8-10", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html"],
+                ["2 - Squat ri con manubri", "3 x 8-10", "IMG/riansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-rian-squat.html"],
                 ["3 - Polpacci su Palla Svizzera", "3 x 15", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/exercise-ball-on-the-wall-calf-raise.html"],		
                 ["4 - Side Plank", "3 x 60s", "IMG/Sideplank.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html"],
 				["5 - Leg Curl su Palla Svizzera", "3 x 15", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/exercise-ball-hamstring-curl"],
@@ -360,7 +360,7 @@ const allWorkouts = {
         ]
     },
     schedaC: {
-        title: "Programma 4 Settimane (Con esercizi alternativi senza macchinari)",
+        title: "Programma 4 Settimane REA",
         days: [
             {
                 day: "SETT. 1-2 · LUNEDÌ: SCHIENA, TRAPEZI, BICIPITI",
@@ -385,11 +385,10 @@ const allWorkouts = {
                 ex: [
                     ["1 - Distensioni panca orizzontale con manubri", "3 x 12-15", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-bench-press.html"],
                     ["2 - Distensioni panca inclinata con manubri", "3 x 12-15", "IMG/Inclinebenchpress.jpg", yt("incline dumbbell press form")],
-                    ["3 - Cavi incrociati", "3 x 12-15", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/cable-crossovers-%28upper-chest%29.html"],
-                    ["3b - ALT: Croci con manubri su panca piana", "3 x 12-15", "IMG/Croci su panca.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html"],
+                    ["3 - Croci con manubri su panca piana", "3 x 12-15", "IMG/Croci su panca.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html"],
                     ["4 - Lento dietro la nuca con bilanciere", "3 x 12-15", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/seated-barbell-press-behind-neck.html"],
                     ["5 - Alzate laterali con manubri", "3 x 12-15", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html"],
-                    ["6 - Spinte al cavo con corda per tricipiti", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html"],
+                    ["6 - Push-down al cavo con corda per tricipiti", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html"],
                     ["6b - ALT: Kickback con manubri", "3 x 12-15/lato", "IMG/Dumbbellkickback.jpg", "https://www.muscleandstrength.com/exercises/tricep-kickback.html"],
                     ["7 - Crunch addominali inverso", "3 x 20-25", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/reverse-crunch-to-dead-bug"]
                 ]
@@ -399,16 +398,13 @@ const allWorkouts = {
                 dayImg: "IMG/QUADRICIPITI FEMORALI POLPACCI.jpeg",
                 warm: "Riscaldamento: 1-2 serie al 70-80% del carico di lavoro · Cardio 20-30 min dopo i pesi (3 volte/sett.)",
                 ex: [
-                    ["1 - Pressa gambe inclinata", "3 x 12-15", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/45-degree-leg-press.html"],
-                    ["1b - ALT: Hack Squat", "3 x 10-12", "IMG/Hacksquat.jpg", "https://www.muscleandstrength.com/exercises/barbell-hack-squat.html"],
+                    ["1 - Hack Squat", "3 x 10-12", "IMG/Hacksquat.jpg", "https://www.muscleandstrength.com/exercises/barbell-hack-squat.html"],
                     ["2 - Good Morning da seduti", "3 x 10-12", "IMG/Goodmorning.jpeg", "https://www.muscleandstrength.com/exercises/seated-good-mornings.html"], 
-                    ["3 - Leg Extension da seduto", "3 x 12-15", "IMG/a.jpg", yt("leg extension form")],
-                    ["3b - ALT: Affondi bulgari con manubri", "3 x 12-15/lato", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html"],
-                    ["4 - Leg Curl sdraiato", "3 x 12-15", "IMG/a.jpg", yt("lying leg curl form")],
-                    ["4b - ALT: Leg Curl con manubrio su panca", "3 x 12-15", "IMG/a.jpg", yt("dumbbell lying leg curl")],
+                    ["3 - Affondi bulgari con manubri", "3 x 12-15/lato", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html"],
+                    ["4 - Leg Curl con manubrio su panca", "3 x 12-15", "IMG/a.jpg", yt("dumbbell lying leg curl")],
                     ["5 - Polpacci Donkey", "3 x 12-15", "IMG/a.jpg", yt("donkey calf raise")],
-                    ["5b - ALT: Calf Raise su gradino con manubrio", "3 x 12-15/lato", "IMG/Calfraises.jpg", "https://www.muscleandstrength.com/exercises/standing-calf-raise.html"],
-                    ["6 - Crunch addominali twist distesi", "3 x 15-20/lato", "IMG/ABCrunch.jpeg", "https://www.muscleandstrength.com/exercises/ab-crunch"]
+                    ["6 - Calf Raise su gradino con manubrio", "3 x 12-15/lato", "IMG/Calfraises.jpg", "https://www.muscleandstrength.com/exercises/standing-calf-raise.html"],
+                    ["7 - Crunch Twist distesi", "3 x 15-20/lato", "IMG/ABCrunch.jpeg", "https://www.muscleandstrength.com/exercises/twisting-floor-crunch.html"]
                 ]
             },
             {
@@ -417,13 +413,11 @@ const allWorkouts = {
                 warm: "Riscaldamento: 2-3 serie al 70-80% del carico · Cardio 20-30 min dopo i pesi (4 volte/sett.) · Ogni serie ad esaurimento positivo nel range",
                 ex: [
                     ["1 - Distensioni panca inclinata con bilanciere", "3 x 8-10", "IMG/Inclinebenchpress.jpg", "https://www.muscleandstrength.com/exercises/incline-bench-press.html"],
-                    ["2 - Peck Deck (croci per i pettorali)", "3 x 8-10", "IMG/a.jpg", yt("pec deck fly form")],
-                    ["2b - ALT: Croci con manubri su panca piana", "3 x 8-10", "IMG/Flyterra.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html"],
+                    ["2 - Croci con manubri su panca piana", "3 x 8-10", "IMG/Flyterra.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html"],
                     ["3 - Distensioni panca orizzontale con bilanciere", "3 x 8-10", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/barbell-bench-press.html"],
                     ["4 - Distensioni da seduto con manubri", "3 x 8-10", "IMG/Militarypress.jpg", "https://www.muscleandstrength.com/exercises/military-press.html"],
-                    ["5 - Alzate laterali ai cavi incrociati", "3 x 8-10", "IMG/a.jpg", yt("cable lateral raise form")],
-                    ["5b - ALT: Alzate laterali unilaterali con manubrio", "3 x 8-10/lato", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html"],
-                    ["6 - Alzate laterali piegati a 90°", "3 x 8-10", "IMG/Reversefly.jpeg", "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html"],
+                    ["5 - Alzate laterali con manubrio", "3 x 8-10/lato", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html"],
+                    ["6 - Alzate laterali piegati in avanti", "3 x 8-10", "IMG/Reversefly.jpeg", "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html"],
                     ["7 - Crunch inverso su panca inclinata", "3 x max", "IMG/a.jpg", yt("incline bench reverse crunch")]
                 ]
             },
@@ -435,8 +429,7 @@ const allWorkouts = {
                     ["1 - Trazioni alla sbarra presa stretta", "3 x max", "IMG/Trazionisbarra.jpg", yt("close grip pull up form")],
                     ["2 - Rematore con bilanciere", "3 x 8-10", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/bent-over-barbell-row.html"],
                     ["3 - Stacco da terra con manubri", "3 x 10-12", "IMG/Deadlift.jpg", yt("dumbbell deadlift form")],
-                    ["4 - Spinte a braccia tese al cavo", "3 x 8-10", "IMG/a.jpg", yt("straight arm pulldown form")],
-                    ["4b - ALT: Pullover con manubrio su panca", "3 x 8-10", "IMG/a.jpg", yt("dumbbell pullover form")],
+                    ["4 - Pullover con manubrio su panca", "3 x 8-10", "IMG/a.jpg", yt("dumbbell pullover form")],
                     ["5 - Scrollate con manubri", "3 x 8-10", "IMG/a.jpg", yt("dumbbell shrug form")],
                     ["6 - Sit-Up su panca declinata", "3 x max", "IMG/Situp.jpg", yt("decline bench sit up")],
                     ["6b - ALT: Sit-Up a terra con piedi bloccati", "3 x max", "IMG/Situp.jpg", "https://www.muscleandstrength.com/exercises/sit-up.html"],
@@ -452,12 +445,9 @@ const allWorkouts = {
                     ["2 - Pushdown Tricipiti con corda", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html"],
                     ["3 - Estensioni sopra la testa con manubrio", "3 x 8-10", "IMG/overheadtricepsextensions.jpg", "https://www.muscleandstrength.com/exercises/two-arm-dumbbell-extension.html"],
                     ["4 - Curl con manubri in piedi", "3 x 8-10/lato", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/standing-dumbbell-curl.html"],
-                    ["5 - Curl con bilanciere alla panca Scott", "3 x 8-10", "IMG/a.jpg", yt("barbell preacher curl form")],
-                    ["5b - ALT: Spider Curl con bilanciere EZ su panca inclinata", "3 x 8-10", "IMG/Inclinedcurl.jpg", yt("EZ bar spider curl")],
-                    ["6 - Curl a martello al cavo con corda", "3 x max", "IMG/a.jpg", yt("cable rope hammer curl")],
-                    ["6b - ALT: Curl a Martello con manubri", "3 x max", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html"],
-                    ["7 - Crunch addominali al cavo in ginocchio", "4 x 15-20", "IMG/a.jpg", yt("kneeling cable crunch form")],
-                    ["7b - ALT: Crunch a terra con disco al petto", "4 x 15-20", "IMG/a.jpg", yt("weighted crunch plate")]
+                    ["5 - Curl concentrato con manubrio", "3 x 12-15/lato", "IMG/Curlconcentrato.jpg", "https://www.muscleandstrength.com/exercises/concentration-cur.html"],
+                    ["6 - Curl a Martello con manubri", "3 x max", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html"],
+                    ["7 - Crunch a terra con disco al petto", "4 x 15-20", "IMG/a.jpg", yt("weighted crunch plate")]
                 ]
             },
             {
@@ -466,13 +456,11 @@ const allWorkouts = {
                 warm: "Riscaldamento: 2-3 serie al 70-80% del carico · Cardio 20-30 min dopo i pesi (4 volte/sett.) · Ogni serie ad esaurimento positivo nel range",
                 ex: [
                     ["1 - Squat con bilanciere", "3 x 8-10", "IMG/Barbellsquat.jpg", yt("barbell back squat form")],
-                    ["2 - Leg Extension", "3 x 8-10", "IMG/a.jpg", yt("leg extension form")],
-                    ["2b - ALT: Sissy Squat (o affondi bulgari)", "3 x 8-10", "IMG/a.jpg", yt("sissy squat form")],
+                    ["2 -Affondi bulgari con manubrio", "3 x 8-10", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html"],
                     ["3 - Stacco da terra a gambe tese", "3 x 8-10", "IMG/Deadlift.jpg", yt("stiff leg deadlift form")],
-                    ["4 - Leg Curl seduto o disteso", "3 x 8-10", "IMG/a.jpg", yt("seated leg curl form")],
+                    ["4 - Leg Curl seduto con manubrio", "3 x 8-10", "IMG/a.jpg", yt("seated leg curl form")],
                     ["4b - ALT: Nordic Curl", "3 x 8-10", "IMG/a.jpg", yt("nordic hamstring curl")],
-                    ["5 - Polpacci alla pressa", "3 x 8-10", "IMG/a.jpg", yt("leg press calf raise")],
-                    ["5b - ALT: Calf Raise in piedi con bilanciere", "3 x 8-10", "IMG/Calfraises.jpg", yt("barbell standing calf raise")],
+                    ["5 - Calf Raise in piedi con bilanciere", "3 x 8-10", "IMG/Calfraises.jpg", yt("barbell standing calf raise")],
                     ["6 - Calf Raise da seduto con manubri", "3 x max", "IMG/Seatedcalfraises.jpeg", "https://www.muscleandstrength.com/exercises/seated-dumbbell-calf-raise.html"],
                     ["7 - Crunch inverso", "4 x max", "IMG/a.jpg", yt("reverse crunch form")]
                 ]
