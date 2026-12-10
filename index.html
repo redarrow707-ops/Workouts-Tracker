@@ -68,7 +68,7 @@ display: flex; flex-direction: column; align-items: center; gap: 8px;
 .close-btn{color:white;font-size:40px;position:absolute;top:-50px;right:0;cursor:pointer}
 
 @media print{
-#globalBar,.print-container,#modal,.video-link{display:none}
+#globalBar,.print-container,#modal,.video-link,p{display:none}
 input{border:0;background:none}
 .ex-name{text-decoration:none;color:black}
 }
@@ -91,9 +91,10 @@ input{border:0;background:none}
 <div class="print-container">
 <button class="print-btn" onclick="window.print()">🖨️ Stampa Scheda Attuale</button>
 </div>
-	<p style="text-align:center;color:#7f8c8d;font-size:0.85rem;margin:0 20px 30px">Questa pagina salva i dati inseriti solo nel tuo browser (localStorage), senza inviarli a nessuno. Puoi cancellarli dalle impostazioni del browser.</p>
+<p style="text-align:center;color:#7f8c8d;font-size:0.85rem;margin:0 20px 30px">Questa pagina salva i dati inseriti solo nel tuo browser (localStorage), senza inviarli a nessuno. Puoi cancellarli dalle impostazioni del browser.</p>
 
 <div id="modal" onclick="closeImage()">
+	
 <div class="modal-content">
 <div class="close-btn">×</div>
 <div id="exTitle" style="color:white;margin-bottom:10px; font-size:1.4rem"></div>
