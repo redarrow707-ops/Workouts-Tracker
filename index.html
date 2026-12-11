@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.5">
 <title>Workouts Tracker 4.01 - Multi-Scheda</title>
-
 <style>
 body{font-family:-apple-system;background:#f4f4f9;margin:0;padding:25px}
 .day-card{background:#fff;border-radius:18px;margin-bottom:30px;box-shadow:0 12px 20px rgba(0,0,0,.1);overflow:hidden}
@@ -19,10 +18,8 @@ td{border-bottom:1px solid #eee;padding:10px;text-align:center;font-size:1.1rem}
 	
 .td-ex{text-align:left;padding-left:20px}
 .ex-name{color:#2980b9;font-weight:bold;cursor:pointer;text-decoration:underline}
-
 .video-link { color: #3498db; text-decoration: none; font-weight: bold; font-size: 0.75rem; border: 1px solid #3498db; padding: 3px 6px; border-radius: 4px; text-transform: uppercase; }
 .video-link:hover { background: #3498db; color: white; }
-
 /* Riga Totale Gialla */
 .total-row { background: #ffff00 !important; font-weight: bold; }
 .total-label { text-align: right; padding-right: 20px; color: #000; text-transform: uppercase; font-size: 0.85rem; }
@@ -37,36 +34,28 @@ td{border-bottom:1px solid #eee;padding:10px;text-align:center;font-size:1.1rem}
     resize: vertical; min-height: 60px; box-sizing: border-box;
 }
 .notes-textarea:focus { outline: none; border-color: #3498db; background: #fff; }
-
 input{width:50px;padding:6px;border-radius:6px;border:1px solid #ccc;text-align:center;font-size:1.1rem}
 .vol-display{font-weight:bold;color:#27ae60}
-
 #globalBar{
 position:sticky;top:0;background:#27ae60;color:white;
 padding:10px;text-align:center;z-index:999;box-shadow:0 4px 8px rgba(0,0,0,.2);
 display: flex; flex-direction: column; align-items: center; gap: 8px;
 }
-
 /* Selettore Nuova Pagina/Workout */
 #workoutSelector {
     padding: 8px 15px; border-radius: 8px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; background: white; color: #27ae60;
 }
-
 /* Righe con esercizio alternativo (Scheda C) */
 .alt-row{background:#f1f9ee}
 .alt-row .ex-name{color:#27ae60;font-style:italic}
-
 .pr{background:#d4f8d4!important;animation:glow .8s}
 @keyframes glow{from{background:#b6f0b6}to{background:#d4f8d4}}
-
 .print-container{text-align:center;margin:40px}
 .print-btn{background:#27ae60;color:white;padding:15px 30px;font-size:1.2rem;border:0;border-radius:10px;cursor:pointer}
-
 #modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:2000}
 .modal-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:500px;width:95%;text-align:center}
 .modal-content img{width:100%;border-radius:12px}
 .close-btn{color:white;font-size:40px;position:absolute;top:-50px;right:0;cursor:pointer}
-
 @media print{
 #globalBar,.print-container,#modal,.video-link{display:none}
 input{border:0;background:none}
@@ -80,7 +69,6 @@ th,td[style*="color:#7f8c8d"]{color:#000!important}
 </style>
 </head>
 <body>
-
 <div id="globalBar">
     <div>📊 Volume Settimanale: <span id="globalTotal">0</span> kg</div>
     <select id="workoutSelector" onchange="changeWorkout(this.value)">
@@ -89,15 +77,12 @@ th,td[style*="color:#7f8c8d"]{color:#000!important}
         <option value="schedaC">Scheda C: Programma 4 Settimane REA</option>
     </select>
 </div>
-
 <h1 id="mainTitle" style="text-align:center; color:#2c3e50; margin-top:20px;">Workout Tracker</h1>
 <div id="app"></div>
-
 <div class="print-container">
 <button class="print-btn" onclick="window.print()">🖨️ Stampa Scheda Attuale</button>
 </div>
 <p style="text-align:center;color:#7f8c8d;font-size:0.85rem;margin:0 20px 30px">Questa pagina salva i dati inseriti solo nel tuo browser (localStorage), senza inviarli a nessuno. Puoi cancellarli dalle impostazioni del browser.</p>
-
 <div id="modal" onclick="closeImage()">
 	
 <div class="modal-content">
@@ -106,12 +91,10 @@ th,td[style*="color:#7f8c8d"]{color:#000!important}
 <img id="exImage">
 </div>
 </div>
-
 <script>
 // --- DATABASE DEI WORKOUTS ---
 // Link "Video" generico: ricerca YouTube per gli esercizi senza un link dedicato
 const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
-
 const allWorkouts = {
     schedaA: {
         title: "Multifrequenza Standard",
@@ -248,7 +231,6 @@ const allWorkouts = {
 					["6 - Pull Apart con Banda Elastica", "3 x 12", "IMG/Bandpullapart.jpeg", "https://youtu.be/nMB_zabRo74?si=cDVt8ZSB1YAWfWW6"],
                    ]
             },
-
 {
                 day: "DAY 1B: TRICEPS, CORE",
                 dayImg: "IMG/Day 1B.jpg",
@@ -287,7 +269,6 @@ const allWorkouts = {
                     ["5 - V-Up", "3 x 10-12", "IMG/Vup.jpg", "https://www.muscleandstrength.com/exercises/floor-reach.html"]
 			    ]
             },
-
             {
                 day: "DAY 3A: BACK, CHEST",
                 dayImg: "IMG/Day 3A.jpg",
@@ -326,7 +307,6 @@ const allWorkouts = {
 				["6 - Zottman Curl", "3 x 10-12", "IMG/ZottmanCurl.jpg", "https://www.muscleandstrength.com/exercises/seated-zottman-curl"],             
 				]
             },
-
 			{                 
                 day: "DAY 4B: LEGS, CORE",
                 dayImg: "IMG/Day 4B.jpg",
@@ -390,11 +370,11 @@ const allWorkouts = {
                     ["5 - Alzate laterali con manubri", "3 x 12-15", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html"],
                     ["6 - Push-down al cavo con corda per tricipiti", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html"],
                     ["6b - ALT: Kickback con manubri", "3 x 12-15/lato", "IMG/Dumbbellkickback.jpg", "https://www.muscleandstrength.com/exercises/tricep-kickback.html"],
-                    ["7 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html"]
+                    ["7 - Crunch addominali inverso", "3 x 20-25", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/reverse-crunch-to-dead-bug"]
                 ]
             },
             {
-                day: "SETT. 1-2 · VENERDÌ-SABATO: QUADRICIPITI, FEMORALI, POLPACCI",
+                day: "SETT. 1-2 · VENERDÌ: QUADRICIPITI, FEMORALI, POLPACCI",
                 dayImg: "IMG/QUADRICIPITI FEMORALI POLPACCI.jpeg",
                 warm: "Riscaldamento: 1-2 serie al 70-80% del carico di lavoro · Cardio 20-30 min dopo i pesi (3 volte/sett.)",
                 ex: [
@@ -418,7 +398,7 @@ const allWorkouts = {
                     ["4 - Distensioni da seduto con manubri", "3 x 8-10", "IMG/Militarypress.jpg", "https://www.muscleandstrength.com/exercises/military-press.html"],
                     ["5 - Alzate laterali con manubrio", "3 x 8-10/lato", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html"],
                     ["6 - Alzate laterali piegati in avanti", "3 x 8-10", "IMG/Reversefly.jpeg", "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html"],
-                    ["7 - Ponte Glutei con Bilanciere", "3 x 20", "IMG/Ponteglutei.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html"]
+                    ["7 - Crunch inverso su panca inclinata", "3 x max", "IMG/a.jpg", yt("incline bench reverse crunch")]
                 ]
             },
             {
@@ -431,9 +411,9 @@ const allWorkouts = {
                     ["3 - Stacco da terra con manubri", "3 x 10-12", "IMG/Deadlift.jpg", yt("dumbbell deadlift form")],
                     ["4 - Pullover con manubrio su panca", "3 x 8-10", "IMG/a.jpg", yt("dumbbell pullover form")],
                     ["5 - Scrollate con manubri", "3 x 8-10", "IMG/a.jpg", yt("dumbbell shrug form")],
-                    ["6 - Sit-Up a terra con piedi bloccati", "3 x max", "IMG/Situp.jpg", "https://www.muscleandstrength.com/exercises/sit-up.html"],
-                    ["6b - ALT: Sit-Up su panca declinata", "3 x max", "IMG/Situp.jpg", yt("decline bench sit up")],
-                    ["7 - Core AB Wheel Rollout", "3 x 10-12", "IMG/Corewheelrollout.jpg", "https://www.muscleandstrength.com/exercises/abdominal-barbell-rollouts.html"]  
+                    ["6 - Sit-Up su panca declinata", "3 x max", "IMG/Situp.jpg", yt("decline bench sit up")],
+                    ["6b - ALT: Sit-Up a terra con piedi bloccati", "3 x max", "IMG/Situp.jpg", "https://www.muscleandstrength.com/exercises/sit-up.html"],
+                    ["7 - Crunch addominale disteso", "3 x max", "IMG/a.jpg", yt("crunch addominale esecuzione")]
                 ]
             },
             {
@@ -451,7 +431,7 @@ const allWorkouts = {
                 ]
             },
             {
-                day: "SETT. 3-4 · VENERDÌ-SABATO: QUADRICIPITI, FEMORALI, POLPACCI",
+                day: "SETT. 3-4 · VENERDÌ: QUADRICIPITI, FEMORALI, POLPACCI",
                 dayImg: "IMG/QUADRICIPITI FEMORALI POLPACCI.jpeg",
                 warm: "Riscaldamento: 2-3 serie al 70-80% del carico · Cardio 20-30 min dopo i pesi (4 volte/sett.) · Ogni serie ad esaurimento positivo nel range",
                 ex: [
@@ -462,21 +442,18 @@ const allWorkouts = {
                     ["4b - ALT: Nordic Curl", "3 x 8-10", "IMG/a.jpg", yt("nordic hamstring curl")],
                     ["5 - Calf Raise in piedi con bilanciere", "3 x 8-10", "IMG/Calfraises.jpg", yt("barbell standing calf raise")],
                     ["6 - Calf Raise da seduto con manubri", "3 x max", "IMG/Seatedcalfraises.jpeg", "https://www.muscleandstrength.com/exercises/seated-dumbbell-calf-raise.html"],
-                    ["7 - Crunch inverso", "4 x max", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/reverse-crunch-to-dead-bug)]
+                    ["7 - Crunch inverso", "4 x max", "IMG/a.jpg", yt("reverse crunch form")]
                 ]
             }
         ]
     }
 };
-
 let currentWorkoutID = localStorage.getItem('selectedWorkout') || 'schedaA';
-
 function changeWorkout(id) {
     currentWorkoutID = id;
     localStorage.setItem('selectedWorkout', id);
     render();
 }
-
 function render(){
     const app = document.getElementById('app');
     const workoutData = allWorkouts[currentWorkoutID];
@@ -507,16 +484,13 @@ function render(){
                 <tbody>`;
         
         let dayTot = 0;
-
         w.ex.forEach((e, i) => {
             // NOTA: La chiave di salvataggio ora include l'ID del workout per non sovrascrivere i dati
             const wv = localStorage.getItem(`${currentWorkoutID}-weight-${d}-${i}`) || '';
             const rv = localStorage.getItem(`${currentWorkoutID}-reps-${d}-${i}`) || '';
             const vol = (wv && rv) ? (parseFloat(wv) * parseFloat(rv)) : 0;
             dayTot += vol;
-
             const manualLink = e[3] || "#";
-
             html += `<tr class="${e[0].includes('ALT:') ? 'alt-row' : ''}">
                 <td class="td-ex"><span class="ex-name" onclick="openImage('${e[0]}','${e[2]}')">${e[0]}</span></td>
                 <td style="color:#7f8c8d; font-size:0.8rem">${e[1]}</td>
@@ -529,8 +503,6 @@ function render(){
      
 // Recupero Note salvate
         const savedNote = localStorage.getItem(`${currentWorkoutID}-notes-${d}`) || '';
-
-
  html += `</tbody>
             <tfoot>
                 <tr class="total-row">
@@ -539,20 +511,17 @@ function render(){
                 </tr>
             </tfoot>
             </table>
-
 <div class="notes-container">
                 <span class="notes-label">Note e sensazioni del giorno:</span>
                 <textarea class="notes-textarea" placeholder="Scrivi qui com'è andato l'allenamento..." 
                     oninput="saveNote(${d}, this.value)">${savedNote}</textarea>
             </div>
-
 </div>`;
        
  app.innerHTML += html;
     });
     updateGlobalTotal();
 }
-
 function updateValues(d, i){
     const wInput = document.getElementById(`w-${d}-${i}`);
     const rInput = document.getElementById(`r-${d}-${i}`);
@@ -565,21 +534,16 @@ function updateValues(d, i){
     } else {
         vDisplay.innerText = "0.0";
     }
-
     // Salvataggio con prefisso della scheda attuale
     localStorage.setItem(`${currentWorkoutID}-weight-${d}-${i}`, wInput.value);
     localStorage.setItem(`${currentWorkoutID}-reps-${d}-${i}`, rInput.value);
-
     updateDayTotal(d);
     updateGlobalTotal();
 }
-
 // Funzione specifica per salvare le note
 function saveNote(d, val) {
     localStorage.setItem(`${currentWorkoutID}-notes-${d}`, val);
 }
-
-
 function updateDayTotal(d){
     let t = 0;
     const volumes = document.querySelectorAll(`[id^="v-${d}-"]`);
@@ -588,22 +552,39 @@ function updateDayTotal(d){
 }
 
 function updateGlobalTotal(){
+
     let g = 0;
+
     const dayTotals = document.querySelectorAll(`[id^="day-total-"]`);
+
     dayTotals.forEach(dt => g += parseFloat(dt.innerText || 0));
+
     document.getElementById('globalTotal').innerText = g.toFixed(1);
+
 }
+
 
 function openImage(t,s){
+
     document.getElementById('exTitle').innerText=t;
+
     document.getElementById('exImage').src=s;
+
     document.getElementById('modal').style.display="block";
-}
-function closeImage(){
-    document.getElementById('modal').style.display="none";
+
 }
 
+function closeImage(){
+
+    document.getElementById('modal').style.display="none";
+
+}
+
+
 render();
+
 </script>
+
 </body>
+
 </html>
