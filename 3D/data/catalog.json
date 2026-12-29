@@ -1,0 +1,585 @@
+[
+ {
+  "id": "flutter-kicks",
+  "name": "Flutter Kicks",
+  "muscles": [
+   {
+    "name": "Addominali",
+    "share": 1.0
+   },
+   {
+    "name": "Flessori anca",
+    "share": 0.8
+   },
+   {
+    "name": "Quadricipiti",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "arch",
+    "label": "La zona lombare si stacca da terra",
+    "region": "back"
+   },
+   {
+    "id": "high",
+    "label": "Gambe troppo alte",
+    "region": "hips"
+   },
+   {
+    "id": "bent",
+    "label": "Ginocchia piegate",
+    "region": "knees"
+   }
+  ],
+  "frames": 42,
+  "fps": 30
+ },
+ {
+  "id": "floor-twist-crunch",
+  "name": "Crunch Twist",
+  "muscles": [
+   {
+    "name": "Obliqui",
+    "share": 1.0
+   },
+   {
+    "name": "Addominali",
+    "share": 0.9
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Le mani tirano il collo",
+    "region": "neck"
+   },
+   {
+    "id": "arms",
+    "label": "Il busto non ruota",
+    "region": "torso"
+   },
+   {
+    "id": "tempo",
+    "label": "Movimento troppo veloce",
+    "region": "torso"
+   }
+  ],
+  "frames": 132,
+  "fps": 30
+ },
+ {
+  "id": "bench-twist-crunch",
+  "name": "Crunch Alternati, gambe su panca",
+  "muscles": [
+   {
+    "name": "Obliqui",
+    "share": 1.0
+   },
+   {
+    "name": "Addominali",
+    "share": 0.9
+   },
+   {
+    "name": "Flessori anca",
+    "share": 0.2
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Le mani tirano il collo",
+    "region": "neck"
+   },
+   {
+    "id": "arms",
+    "label": "Il busto non ruota",
+    "region": "torso"
+   },
+   {
+    "id": "tempo",
+    "label": "Movimento troppo veloce",
+    "region": "torso"
+   }
+  ],
+  "frames": 132,
+  "fps": 30
+ },
+ {
+  "id": "side-crunch",
+  "name": "Crunch Laterali",
+  "muscles": [
+   {
+    "name": "Obliqui",
+    "share": 1.0
+   },
+   {
+    "name": "Addominali",
+    "share": 0.7
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "roll",
+    "label": "Il busto ruota in avanti",
+    "region": "torso"
+   },
+   {
+    "id": "neck",
+    "label": "La mano tira il collo",
+    "region": "neck"
+   },
+   {
+    "id": "tempo",
+    "label": "Movimento troppo veloce",
+    "region": "torso"
+   }
+  ],
+  "frames": 84,
+  "fps": 30
+ },
+ {
+  "id": "ab-wheel-rollout",
+  "name": "AB Wheel Rollout",
+  "muscles": [
+   {
+    "name": "Addominali",
+    "share": 1.0
+   },
+   {
+    "name": "Dorsali",
+    "share": 0.6
+   },
+   {
+    "name": "Tricipiti",
+    "share": 0.4
+   },
+   {
+    "name": "Deltoidi anteriori",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "sag",
+    "label": "Il bacino cede e la schiena si inarca",
+    "region": "hips"
+   },
+   {
+    "id": "half",
+    "label": "Discesa troppo corta",
+    "region": "shoulders"
+   },
+   {
+    "id": "neck",
+    "label": "La testa cade in avanti",
+    "region": "neck"
+   }
+  ],
+  "frames": 126,
+  "fps": 30
+ },
+ {
+  "id": "stability-ball-jackknife",
+  "name": "Jackknife su palla svizzera",
+  "muscles": [
+   {
+    "name": "Addominali",
+    "share": 1.0
+   },
+   {
+    "name": "Flessori anca",
+    "share": 0.8
+   },
+   {
+    "name": "Deltoidi anteriori",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "sag",
+    "label": "Il bacino cede",
+    "region": "hips"
+   },
+   {
+    "id": "half",
+    "label": "Ginocchia portate avanti solo in parte",
+    "region": "hips"
+   },
+   {
+    "id": "neck",
+    "label": "La testa cade",
+    "region": "neck"
+   }
+  ],
+  "frames": 108,
+  "fps": 30
+ },
+ {
+  "id": "stability-ball-plank",
+  "name": "Plank su palla svizzera",
+  "muscles": [
+   {
+    "name": "Addominali",
+    "share": 1.0
+   },
+   {
+    "name": "Deltoidi anteriori",
+    "share": 0.5
+   },
+   {
+    "name": "Obliqui",
+    "share": 0.5
+   },
+   {
+    "name": "Glutei",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "sag",
+    "label": "Il bacino cede",
+    "region": "hips"
+   },
+   {
+    "id": "pike",
+    "label": "Bacino troppo alto",
+    "region": "hips"
+   },
+   {
+    "id": "neck",
+    "label": "La testa cade in avanti",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30
+ },
+ {
+  "id": "stability-ball-wall-calf-raise",
+  "name": "Polpacci con palla svizzera al muro",
+  "muscles": [
+   {
+    "name": "Polpacci",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "label": "Salita incompleta",
+    "region": "feet"
+   },
+   {
+    "id": "knees",
+    "label": "Le ginocchia si piegano",
+    "region": "knees"
+   },
+   {
+    "id": "tempo",
+    "label": "Movimento troppo veloce",
+    "region": "torso"
+   }
+  ],
+  "frames": 84,
+  "fps": 30
+ },
+ {
+  "id": "bench-jackknife",
+  "name": "Jackknife su panca",
+  "muscles": [
+   {
+    "name": "Addominali",
+    "share": 1.0
+   },
+   {
+    "name": "Flessori anca",
+    "share": 0.8
+   },
+   {
+    "name": "Quadricipiti",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "slouch",
+    "label": "La parte alta della schiena si curva",
+    "region": "back"
+   },
+   {
+    "id": "half",
+    "label": "Ginocchia portate al petto solo in parte",
+    "region": "hips"
+   },
+   {
+    "id": "tempo",
+    "label": "Movimento troppo veloce",
+    "region": "torso"
+   }
+  ],
+  "frames": 90,
+  "fps": 30
+ },
+ {
+  "id": "seated-good-morning",
+  "name": "Good Morning da seduti",
+  "muscles": [
+   {
+    "name": "Lombari",
+    "share": 1.0
+   },
+   {
+    "name": "Femorali",
+    "share": 0.8
+   },
+   {
+    "name": "Glutei",
+    "share": 0.6
+   },
+   {
+    "name": "Alta schiena",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "back",
+    "label": "La schiena si curva",
+    "region": "back"
+   },
+   {
+    "id": "half",
+    "label": "Discesa troppo corta",
+    "region": "torso"
+   },
+   {
+    "id": "tempo",
+    "label": "Movimento troppo veloce",
+    "region": "torso"
+   }
+  ],
+  "frames": 120,
+  "fps": 30
+ },
+ {
+  "id": "landmine-squat-jump",
+  "name": "Landmine Squat Jump",
+  "muscles": [
+   {
+    "name": "Quadricipiti",
+    "share": 1.0
+   },
+   {
+    "name": "Glutei",
+    "share": 0.9
+   },
+   {
+    "name": "Polpacci",
+    "share": 0.7
+   },
+   {
+    "name": "Deltoidi anteriori",
+    "share": 0.3
+   },
+   {
+    "name": "Addominali",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "knees",
+    "label": "Le ginocchia cedono verso l’interno",
+    "region": "knees"
+   },
+   {
+    "id": "stiff",
+    "label": "Atterraggio a gambe rigide",
+    "region": "knees"
+   },
+   {
+    "id": "lean",
+    "label": "Il busto cade in avanti",
+    "region": "torso"
+   }
+  ],
+  "frames": 63,
+  "fps": 30
+ },
+ {
+  "id": "landmine-romanian-deadlift",
+  "name": "Landmine Romanian Deadlift",
+  "muscles": [
+   {
+    "name": "Femorali",
+    "share": 1.0
+   },
+   {
+    "name": "Glutei",
+    "share": 0.9
+   },
+   {
+    "name": "Lombari",
+    "share": 0.65
+   },
+   {
+    "name": "Adduttori",
+    "share": 0.4
+   },
+   {
+    "name": "Avambracci",
+    "share": 0.35
+   },
+   {
+    "name": "Alta schiena",
+    "share": 0.3
+   },
+   {
+    "name": "Abduttori",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "back",
+    "label": "La schiena si curva",
+    "region": "back"
+   },
+   {
+    "id": "open",
+    "label": "Il bacino ruota verso l’alto",
+    "region": "hips"
+   },
+   {
+    "id": "squat",
+    "label": "Il ginocchio si piega troppo",
+    "region": "knees"
+   }
+  ],
+  "frames": 132,
+  "fps": 30
+ },
+ {
+  "id": "landmine-rotation",
+  "name": "Landmine Rotations",
+  "muscles": [
+   {
+    "name": "Obliqui",
+    "share": 1.0
+   },
+   {
+    "name": "Addominali",
+    "share": 0.9
+   },
+   {
+    "name": "Deltoidi anteriori",
+    "share": 0.5
+   },
+   {
+    "name": "Deltoidi laterali",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "arms",
+    "label": "Si muovono solo le braccia",
+    "region": "torso"
+   },
+   {
+    "id": "back",
+    "label": "La schiena si curva",
+    "region": "back"
+   },
+   {
+    "id": "tempo",
+    "label": "Movimento troppo veloce",
+    "region": "torso"
+   }
+  ],
+  "frames": 126,
+  "fps": 30
+ },
+ {
+  "id": "band-pull-apart",
+  "name": "Pull Apart con elastico",
+  "muscles": [
+   {
+    "name": "Deltoidi posteriori",
+    "share": 1.0
+   },
+   {
+    "name": "Alta schiena",
+    "share": 0.9
+   },
+   {
+    "name": "Trapezi",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "shrug",
+    "label": "Le spalle salgono verso le orecchie",
+    "region": "shoulders"
+   },
+   {
+    "id": "bent",
+    "label": "I gomiti si piegano troppo",
+    "region": "elbows"
+   },
+   {
+    "id": "arch",
+    "label": "La schiena si inarca",
+    "region": "back"
+   }
+  ],
+  "frames": 90,
+  "fps": 30
+ },
+ {
+  "id": "behind-neck-lat-pulldown",
+  "name": "Lat Machine dietro la nuca",
+  "muscles": [
+   {
+    "name": "Dorsali",
+    "share": 1.0
+   },
+   {
+    "name": "Alta schiena",
+    "share": 0.7
+   },
+   {
+    "name": "Bicipiti",
+    "share": 0.6
+   },
+   {
+    "name": "Deltoidi posteriori",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "La testa si piega troppo in avanti",
+    "region": "neck"
+   },
+   {
+    "id": "slouch",
+    "label": "La parte alta della schiena si curva",
+    "region": "back"
+   },
+   {
+    "id": "tempo",
+    "label": "Movimento troppo veloce",
+    "region": "torso"
+   }
+  ],
+  "frames": 102,
+  "fps": 30
+ }
+]
