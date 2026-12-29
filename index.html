@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.5">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workouts Tracker 4.01 - Multi-Scheda</title>
 <style>
 body{font-family:-apple-system;background:#f4f4f9;margin:0;padding:25px}
@@ -20,6 +20,25 @@ td{border-bottom:1px solid #eee;padding:10px;text-align:center;font-size:1.1rem}
 .ex-name{color:#2980b9;font-weight:bold;cursor:pointer;text-decoration:underline}
 .video-link { color: #3498db; text-decoration: none; font-weight: bold; font-size: 0.75rem; border: 1px solid #3498db; padding: 3px 6px; border-radius: 4px; text-transform: uppercase; }
 .video-link:hover { background: #3498db; color: white; }
+/* Miniature animate e finestra 3D (TalktoFit) */
+.thumb3d{position:relative;display:inline-block;padding:0;border:1px solid #d5dbe1;border-radius:10px;background:#f4f5f7;cursor:pointer;overflow:hidden;line-height:0;width:96px;height:96px}
+.thumb3d img{width:100%;height:100%;object-fit:cover}
+.thumb3d span{position:absolute;right:4px;bottom:4px;background:#2c3e50;color:#fff;font:bold 11px/1 -apple-system,sans-serif;padding:3px 5px;border-radius:5px}
+.thumb3d:hover,.thumb3d:focus-visible{border-color:#3498db;outline:2px solid #3498db}
+#modal3d{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:2000;align-items:center;justify-content:center}
+#modal3d.open{display:flex}
+.box3d{width:94%;max-width:640px;color:#fff}
+.head3d{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:1.2rem}
+.head3d div{flex:1}
+.head3d button{background:none;border:0;color:#fff;font-size:40px;line-height:1;cursor:pointer;padding:0 6px}
+/* Il visualizzatore, sotto i 760px di larghezza, mette l'elenco esercizi nel 38% in basso: lo si taglia fuori dalla vista */
+#frame3d{height:72vh;max-height:720px;overflow:hidden;overflow:clip;border-radius:12px;background:#f4f5f7}
+#frame3d iframe{display:block;border:0;width:100%;height:calc(100% / .62)}
+.note3d{font-size:.85rem;margin-top:8px;color:#cfd6dc}
+.note3d a,.credits a{color:inherit;font-weight:bold}
+.credits{background:#fff;border-radius:18px;box-shadow:0 12px 20px rgba(0,0,0,.1);padding:18px 22px;margin:0 0 30px;color:#2c3e50;font-size:.95rem;line-height:1.5}
+.credits h2{font-size:1.1rem;margin:0 0 6px}
+.credits p{margin:0 0 6px}
 /* Riga Totale Gialla */
 .total-row { background: #ffff00 !important; font-weight: bold; }
 .total-label { text-align: right; padding-right: 20px; color: #000; text-transform: uppercase; font-size: 0.85rem; }
@@ -57,7 +76,7 @@ display: flex; flex-direction: column; align-items: center; gap: 8px;
 .modal-content img{width:100%;border-radius:12px}
 .close-btn{color:white;font-size:40px;position:absolute;top:-50px;right:0;cursor:pointer}
 @media print{
-#globalBar,.print-container,#modal,.video-link{display:none}
+#globalBar,.print-container,#modal,#modal3d,.video-link,.thumb3d,.credits{display:none!important}
 input{border:0;background:none}
 .ex-name{text-decoration:none;color:black}
 .day-header{background:#fff!important;color:#000!important;font-weight:bold;border-bottom:2px solid #000}
@@ -66,6 +85,21 @@ input{border:0;background:none}
 th,td[style*="color:#7f8c8d"]{color:#000!important}
 }
 	
+/* Telefono: la tabella sta tutta nello schermo */
+@media screen and (max-width:600px){
+body{padding:10px}
+table{table-layout:fixed}
+th,td{box-sizing:border-box;padding:8px 3px;font-size:.85rem;overflow-wrap:break-word}
+th{font-size:.62rem}
+th:nth-child(1){width:27%}th:nth-child(2){width:14%}th:nth-child(3){width:19%}th:nth-child(4),th:nth-child(5){width:13%}
+.td-ex{padding-left:8px}
+.thumb3d{width:62px;height:62px}
+.video-link{font-size:.65rem;padding:3px 4px}
+td input{width:100%;max-width:44px;box-sizing:border-box;padding:6px 1px;font-size:16px;-moz-appearance:textfield}
+td input::-webkit-inner-spin-button{display:none}
+#workoutSelector{max-width:95%}
+.total-label{padding-right:8px;font-size:.75rem}.total-value{font-size:.8rem;overflow-wrap:normal}.vol-display{font-size:.8rem}
+}
 </style>
 </head>
 <body>
@@ -83,6 +117,18 @@ th,td[style*="color:#7f8c8d"]{color:#000!important}
 <button class="print-btn" onclick="window.print()">🖨️ Stampa Scheda Attuale</button>
 </div>
 <p style="text-align:center;color:#7f8c8d;font-size:0.85rem;margin:0 20px 30px">Questa pagina salva i dati inseriti solo nel tuo browser (localStorage), senza inviarli a nessuno. Puoi cancellarli dalle impostazioni del browser.</p>
+<section class="credits">
+<h2>Ringraziamenti e crediti</h2>
+<p>Le animazioni 3D degli esercizi sono di <a href="https://cihataykas.github.io/talktofit-3d-exercises/" target="_blank" rel="noopener">TalktoFit 3D Exercises</a>, progetto open source di Mustafa Cihat Aykaş per l'app <a href="https://talktofit.app" target="_blank" rel="noopener">TalktoFit</a>. Grazie per averlo reso disponibile a tutti!</p>
+<p>Codice e modelli: <a href="https://github.com/cihataykas/talktofit-3d-exercises" target="_blank" rel="noopener">GitHub</a>, licenza MIT. Macchine e panche: <a href="https://github.com/devteamdrew/gym3d" target="_blank" rel="noopener">gym3d</a>, licenza MIT. <a href="IMG/3D/LICENSE.txt" target="_blank">Testo delle licenze</a>.</p>
+</section>
+<div id="modal3d" role="dialog" aria-modal="true" aria-labelledby="title3d" onclick="if(event.target===this)close3D()">
+<div class="box3d">
+<div class="head3d"><div id="title3d"></div><button id="close3d" onclick="close3D()" aria-label="Chiudi">×</button></div>
+<div id="frame3d" onscroll="this.scrollTop=0"></div>
+<div class="note3d"><span id="similar3d">Variante simile: il movimento mostrato non è identico a quello della scheda. </span>Trascina per ruotare il modello. 3D di <a href="https://cihataykas.github.io/talktofit-3d-exercises/" target="_blank" rel="noopener">TalktoFit</a></div>
+</div>
+</div>
 <div id="modal" onclick="closeImage()">
 	
 <div class="modal-content">
@@ -95,6 +141,11 @@ th,td[style*="color:#7f8c8d"]{color:#000!important}
 // --- DATABASE DEI WORKOUTS ---
 // Link "Video" generico: ricerca YouTube per gli esercizi senza un link dedicato
 const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+// Ogni esercizio: [nome, target, foto, link esterno, esercizio 3D (facoltativo)]
+// L'esercizio 3D è il nome che compare dopo # nell'indirizzo di TalktoFit, es. "bodyweight-squat".
+// La miniatura è IMG/3D/<nome>.webp. Con "~" davanti si segnala una variante simile, non identica.
+// Senza esercizio 3D resta il pulsante "Video" con il link esterno.
+const SITO_3D = "https://cihataykas.github.io/talktofit-3d-exercises/";
 const allWorkouts = {
     schedaA: {
         title: "Multifrequenza Standard",
@@ -104,14 +155,14 @@ const allWorkouts = {
         dayImg: "IMG/Giorno A.jpg",
         warm: "Jumping Jacks (2 min) - Riposo : 2:30 min",
         ex: [
-            ["1 - Spinte Manubri Panca Inclinata", "3 x 10-12", "IMG/Spintemanubri.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-bench-press.html"],
-            ["2 - Pressa piana bilanciere", "4 x 8-10", "IMG/Pressapiana.jpg", "https://www.muscleandstrength.com/exercises/barbell-bench-press.html"],
-            ["3 - Fly manubri a Terra", "4 x 10-12", "IMG/Flyterra.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html"],
-            ["4 - T-Bar", "4 x 20-24", "IMG/Tbar.jpg", "https://www.muscleandstrength.com/exercises/bent-over-row.html"],
-            ["5 - Lat Machine avanti", "3 x 14-16", "IMG/Latmachineavanti.jpg", "https://www.muscleandstrength.com/exercises/wide-grip-pull-down"],
-            ["6 - Dip Triceps Bench", "3 x 14-16", "IMG/Dippanca.jpg", "https://www.muscleandstrength.com/exercises/tricep-bench-dip.html"],
-            ["7 - Curl bicipiti alternato", "3 x 10-12", "IMG/Curlalternato.jpg", "https://www.muscleandstrength.com/exercises/alternate-seated-dumbbell-curl.html"],
-            ["8 - Curl concentrato", "3 x 10-12", "IMG/Curlconcentrato.jpg", "https://www.muscleandstrength.com/exercises/concentration-cur.html"]
+            ["1 - Spinte Manubri Panca Inclinata", "3 x 10-12", "IMG/Spintemanubri.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-bench-press.html", "dumbbell-incline-bench-press"],
+            ["2 - Pressa piana bilanciere", "4 x 8-10", "IMG/Pressapiana.jpg", "https://www.muscleandstrength.com/exercises/barbell-bench-press.html", "barbell-bench-press"],
+            ["3 - Fly manubri a Terra", "4 x 10-12", "IMG/Flyterra.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html", "~dumbbell-chest-fly"],
+            ["4 - T-Bar", "4 x 20-24", "IMG/Tbar.jpg", "https://www.muscleandstrength.com/exercises/bent-over-row.html", "landmine-t-bar-rows"],
+            ["5 - Lat Machine avanti", "3 x 14-16", "IMG/Latmachineavanti.jpg", "https://www.muscleandstrength.com/exercises/wide-grip-pull-down", "wide-grip-lat-pulldown"],
+            ["6 - Dip Triceps Bench", "3 x 14-16", "IMG/Dippanca.jpg", "https://www.muscleandstrength.com/exercises/tricep-bench-dip.html", "bench-dips"],
+            ["7 - Curl bicipiti alternato", "3 x 10-12", "IMG/Curlalternato.jpg", "https://www.muscleandstrength.com/exercises/alternate-seated-dumbbell-curl.html", "~seated-dumbbell-curl"],
+            ["8 - Curl concentrato", "3 x 10-12", "IMG/Curlconcentrato.jpg", "https://www.muscleandstrength.com/exercises/concentration-cur.html", "dumbbell-concentration-curl"]
         ]
     },
     {
@@ -119,16 +170,16 @@ const allWorkouts = {
         dayImg: "IMG/Giorno B.jpg",
 	    warm: "Jumping Jacks (2 min) - Riposo : 1:30 min",
         ex: [
-            ["1 - Plank", "60s+", "IMG/Plank.jpg", "https://www.muscleandstrength.com/exercises/hover.html"],
-            ["2 - Bicycle Crunches", "3 x 40/60s", "IMG/Bicyclecrunch.jpg", "https://www.muscleandstrength.com/exercises/abdominal-air-bike.html"],
+            ["1 - Plank", "60s+", "IMG/Plank.jpg", "https://www.muscleandstrength.com/exercises/hover.html", "front-plank-on-elbows"],
+            ["2 - Bicycle Crunches", "3 x 40/60s", "IMG/Bicyclecrunch.jpg", "https://www.muscleandstrength.com/exercises/abdominal-air-bike.html", "bicycle-crunches"],
             ["3 - Jacknife Swiss ball", "3 x 16-18", "IMG/Jacknifepallasvizzera.jpg", "https://www.muscleandstrength.com/exercises/bench-jack-knife.html"],
             ["4 - Core AB Wheel Rollout", "3 x 10-12", "IMG/Corewheelrollout.jpg", "https://www.muscleandstrength.com/exercises/abdominal-barbell-rollouts.html"],
-            ["5 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html"],
+            ["5 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html", "dumbbell-russian-twist"],
             ["6 - Crunch obliqui", "3 x 10-12", "IMG/Spidermancrunch.jpg", "https://www.muscleandstrength.com/exercises/side-crunch.html"],
-            ["7 - V-Up", "3 x 10-12", "IMG/Vup.jpg", "https://www.muscleandstrength.com/exercises/floor-reach.html"],
-            ["8 - Sit Up", "4 x 10-12", "IMG/Situp.jpg", "https://www.muscleandstrength.com/exercises/sit-up.html"],
-            ["9 - Hanging Leg Raises", "2 x 8-10", "IMG/Hanginglegraises.jpg", "https://www.muscleandstrength.com/exercises/hanging-leg-raise.html"],
-            ["10 - Hollow body Hold Plank", "4 x 30s", "IMG/Backplank.jpg", "https://www.muscleandstrength.com/exercises/hollow-body-hold"]
+            ["7 - V-Up", "3 x 10-12", "IMG/Vup.jpg", "https://www.muscleandstrength.com/exercises/floor-reach.html", "v-up"],
+            ["8 - Sit Up", "4 x 10-12", "IMG/Situp.jpg", "https://www.muscleandstrength.com/exercises/sit-up.html", "sit-up"],
+            ["9 - Hanging Leg Raises", "2 x 8-10", "IMG/Hanginglegraises.jpg", "https://www.muscleandstrength.com/exercises/hanging-leg-raise.html", "hanging-leg-raise"],
+            ["10 - Hollow body Hold Plank", "4 x 30s", "IMG/Backplank.jpg", "https://www.muscleandstrength.com/exercises/hollow-body-hold", "hollow-body-hold"]
         ]
     },
     {
@@ -136,14 +187,14 @@ const allWorkouts = {
         dayImg: "IMG/Giorno C.jpg",
         warm: "Jumping Jacks (2 min) - Riposo : 2:30 min",
         ex: [
-            ["1 - Remata con manubri", "4 x 10-12", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html"],
-            ["2 - Low Pulley", "4 x 16-20", "IMG/Pulleybasso.jpg", "https://www.muscleandstrength.com/exercises/seated-row-using-rope.html"],
-            ["3 - Pressa inclinata bilanciere", "4 x 8-10", "IMG/Inclinebenchpress.jpg", "https://www.muscleandstrength.com/exercises/incline-bench-press.html"],
-            ["4 - Trazioni alla Sbarra", "3 x 8-10", "IMG/Trazionisbarra.jpg", "https://www.muscleandstrength.com/exercises/pull-up"],
-            ["5 - Fly manubri panca inclinata", "4 x 10-12", "IMG/Inclinedumbbellfly.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-flys.html"],
+            ["1 - Remata con manubri", "4 x 10-12", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html", "dumbbell-single-arm-row"],
+            ["2 - Low Pulley", "4 x 16-20", "IMG/Pulleybasso.jpg", "https://www.muscleandstrength.com/exercises/seated-row-using-rope.html", "machine-seated-cable-row"],
+            ["3 - Pressa inclinata bilanciere", "4 x 8-10", "IMG/Inclinebenchpress.jpg", "https://www.muscleandstrength.com/exercises/incline-bench-press.html", "barbell-incline-bench-press"],
+            ["4 - Trazioni alla Sbarra", "3 x 8-10", "IMG/Trazionisbarra.jpg", "https://www.muscleandstrength.com/exercises/pull-up", "pull-ups"],
+            ["5 - Fly manubri panca inclinata", "4 x 10-12", "IMG/Inclinedumbbellfly.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-flys.html", "dumbbell-incline-chest-fly"],
             ["6 - Lat Machine dietro", "4 x 10-12", "IMG/Behindtheneck.jpg", "https://www.muscleandstrength.com/exercises/behind-neck-lat-pull-down.html"],
-            ["7 - Push Up", "4 x 10-12", "IMG/Pushup.jpg", "https://www.muscleandstrength.com/exercises/push-up.html"],
-            ["8 - French Press", "2 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html"]
+            ["7 - Push Up", "4 x 10-12", "IMG/Pushup.jpg", "https://www.muscleandstrength.com/exercises/push-up.html", "push-up"],
+            ["8 - French Press", "2 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html", "dumbbell-skullcrusher"]
         ]
     },
     {
@@ -151,15 +202,15 @@ const allWorkouts = {
         dayImg: "IMG/Giorno D.jpg",
         warm: "Jumping Jacks (2 min) - Riposo : 3 min",
         ex: [
-	        ["1 - Stacchi da terra bilanciere", "3 x 8-10", "IMG/Deadlift.jpg", "https://www.muscleandstrength.com/exercises/deadlifts.html"],
-            ["2 - Goblet Squat", "3 x 10-12", "IMG/Gobletsquat.jpg", "https://www.muscleandstrength.com/exercises/landmine-goblet-squat"],
-            ["3 - Affondi alternati", "3 x 10-12/lato", "IMG/Affondialternati.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lunge.html"],
+	        ["1 - Stacchi da terra bilanciere", "3 x 8-10", "IMG/Deadlift.jpg", "https://www.muscleandstrength.com/exercises/deadlifts.html", "barbell-deadlift"],
+            ["2 - Goblet Squat", "3 x 10-12", "IMG/Gobletsquat.jpg", "https://www.muscleandstrength.com/exercises/landmine-goblet-squat", "dumbbell-goblet-squat"],
+            ["3 - Affondi alternati", "3 x 10-12/lato", "IMG/Affondialternati.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lunge.html", "dumbbell-alternating-forward-lunge"],
             ["4 - Landmine Squat Jump", "3 x 10-12", "IMG/landmine_squat.jpg", "https://www.muscleandstrength.com/exercises/landmine-thruster"],
             ["5 - Landmine Romanian Deadlift", "3x10-12", "IMG/Landminesuitcasesquat.jpg", "https://www.muscleandstrength.com/exercises/single-leg-landmine-romanian-deadlift"],
-            ["6 - Sumo Squat", "3 x 10-12", "IMG/Sumosquat.jpg", "https://www.muscleandstrength.com/exercises/one-kettlebell-sumo-deadlift"],
-            ["7 - Squat bulgari", "3 x 8-10", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html"],
-	        ["8 - Squat Laterali cosacchi", "3 x 10-12", "IMG/Cossacksquat.jpg", "https://www.muscleandstrength.com/exercises/kettlebell-lateral-lunge"],
-            ["9 - Dumbbell Calf Raises", "3 x 16-20", "IMG/Calfraises.jpg", "https://www.muscleandstrength.com/exercises/standing-calf-raise.html"]
+            ["6 - Sumo Squat", "3 x 10-12", "IMG/Sumosquat.jpg", "https://www.muscleandstrength.com/exercises/one-kettlebell-sumo-deadlift", "dumbbell-sumo-squat"],
+            ["7 - Squat bulgari", "3 x 8-10", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html", "dumbbell-bulgarian-split-squat"],
+	        ["8 - Squat Laterali cosacchi", "3 x 10-12", "IMG/Cossacksquat.jpg", "https://www.muscleandstrength.com/exercises/kettlebell-lateral-lunge", "dumbbell-cossack-squat"],
+            ["9 - Dumbbell Calf Raises", "3 x 16-20", "IMG/Calfraises.jpg", "https://www.muscleandstrength.com/exercises/standing-calf-raise.html", "~kettlebell-calf-raise"]
         ]
     },
     {
@@ -167,14 +218,14 @@ const allWorkouts = {
         dayImg: "IMG/Giorno E.jpg",
         warm: "Jumping Jacks (2 min) - Riposo : 2:30 min",
         ex: [
-            ["1 - Dumbbell Military Press", "4 x 8-10", "IMG/Militarypress.jpg", "https://www.muscleandstrength.com/exercises/military-press.html"],
-            ["2 - Alzate Laterali", "4 x 10-12", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html"],
-            ["3 - Alzate frontali", "3 x 8-10", "IMG/Alzatefrontali.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-front-raise.html"],
-            ["4 - Curl bicipiti manubri", "4 x 10-12", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/standing-dumbbell-curl.html"],
-            ["5 - Curl a Martello", "3 x 10-12", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html"],
-            ["6 - Estensioni dietro nuca", "3 x 8-10", "IMG/overheadtricepsextensions.jpg", "https://www.muscleandstrength.com/exercises/two-arm-dumbbell-extension.html"],
-	        ["7 - French Press", "4 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html"],
-            ["8 - Dumbbell Kickback", "4 x 10-12/Lato", "IMG/Dumbbellkickback.jpg", "https://www.muscleandstrength.com/exercises/tricep-kickback.html"]
+            ["1 - Dumbbell Military Press", "4 x 8-10", "IMG/Militarypress.jpg", "https://www.muscleandstrength.com/exercises/military-press.html", "standing-dumbbell-overhead-press"],
+            ["2 - Alzate Laterali", "4 x 10-12", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html", "dumbbell-lateral-raise"],
+            ["3 - Alzate frontali", "3 x 8-10", "IMG/Alzatefrontali.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-front-raise.html", "dumbbell-front-raise"],
+            ["4 - Curl bicipiti manubri", "4 x 10-12", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/standing-dumbbell-curl.html", "dumbbell-curl"],
+            ["5 - Curl a Martello", "3 x 10-12", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html", "alternating-hammer-curl"],
+            ["6 - Estensioni dietro nuca", "3 x 8-10", "IMG/overheadtricepsextensions.jpg", "https://www.muscleandstrength.com/exercises/two-arm-dumbbell-extension.html", "dumbbell-seated-overhead-tricep-extension"],
+	        ["7 - French Press", "4 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html", "dumbbell-skullcrusher"],
+            ["8 - Dumbbell Kickback", "4 x 10-12/Lato", "IMG/Dumbbellkickback.jpg", "https://www.muscleandstrength.com/exercises/tricep-kickback.html", "dumbbell-tricep-kickback"]
         ]
     },
     {
@@ -182,16 +233,16 @@ const allWorkouts = {
         dayImg: "IMG/Giorno F.jpg",
 	    warm: "Jumping Jacks (4 min) - Riposo : 1:30 min",
         ex: [
-            ["1 - Plank", "60s+", "IMG/Plank.jpg", "https://www.muscleandstrength.com/exercises/hover.html"],
-            ["2 - Donkey Kicks", "3 x 16-18", "IMG/Donkeykicks.jpg", "https://www.muscleandstrength.com/exercises/glute-kick-back.html"],
-            ["3 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html"],
-            ["4 - Hanging Leg Raises", "2 x 8-10", "IMG/Hanginglegraises.jpg", "https://www.muscleandstrength.com/exercises/hanging-leg-raise.html"],
+            ["1 - Plank", "60s+", "IMG/Plank.jpg", "https://www.muscleandstrength.com/exercises/hover.html", "front-plank-on-elbows"],
+            ["2 - Donkey Kicks", "3 x 16-18", "IMG/Donkeykicks.jpg", "https://www.muscleandstrength.com/exercises/glute-kick-back.html", "quadruped-bent-knee-hip-extension"],
+            ["3 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html", "dumbbell-russian-twist"],
+            ["4 - Hanging Leg Raises", "2 x 8-10", "IMG/Hanginglegraises.jpg", "https://www.muscleandstrength.com/exercises/hanging-leg-raise.html", "hanging-leg-raise"],
             ["5 - Alternate Crunch", "3 x 28-30", "IMG/Alternatecrunch.jpg", "https://www.muscleandstrength.com/exercises/twisting-bench-crunch.html"],
             ["6 - Flutter Kicks", "3 x 16-18", "IMG/Flutterkicks.jpg", "https://www.muscleandstrength.com/exercises/lying-alternate-floor-leg-raise.html"],
-            ["7 - Suspension Glute Bridge", "3 x 18-20", "IMG/Ponteglutei.jpg", "https://www.muscleandstrength.com/exercises/barbell-glute-bridge"],
-            ["8 - Walking Lunges", "2 x 8-10", "IMG/Walkinglunges.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-walking-lunge.html"],
-            ["9 - Sit Up", "4 x 10-12", "IMG/Situp.jpg", "https://www.muscleandstrength.com/exercises/sit-up.html"],
-	        ["10 - Side Plank", "4 x 30s", "IMG/Sideplank.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html"]
+            ["7 - Suspension Glute Bridge", "3 x 18-20", "IMG/Ponteglutei.jpg", "https://www.muscleandstrength.com/exercises/barbell-glute-bridge", "suspension-hip-press"],
+            ["8 - Walking Lunges", "2 x 8-10", "IMG/Walkinglunges.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-walking-lunge.html", "dumbbell-walking-lunges"],
+            ["9 - Sit Up", "4 x 10-12", "IMG/Situp.jpg", "https://www.muscleandstrength.com/exercises/sit-up.html", "sit-up"],
+	        ["10 - Side Plank", "4 x 30s", "IMG/Sideplank.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html", "elbow-side-plank"]
          ]
 	},
 	{
@@ -199,17 +250,17 @@ const allWorkouts = {
         dayImg: "IMG/Arms Superset.jpg",
         warm: "Jumping Jacks (2 min) - Riposo tra i superset : 2:30 min",
         ex: [
-            ["A1 - Panca presa stretta", "3 x 8-10", "IMG/Presastretta.jpg", "https://www.muscleandstrength.com/exercises/close-grip-bench-press.html"],
-            ["A2 - Curl bicipiti manubri", "3 x 10-12", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-curl.html"],
+            ["A1 - Panca presa stretta", "3 x 8-10", "IMG/Presastretta.jpg", "https://www.muscleandstrength.com/exercises/close-grip-bench-press.html", "barbell-close-grip-bench-press"],
+            ["A2 - Curl bicipiti manubri", "3 x 10-12", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-curl.html", "dumbbell-curl"],
             ["RIPOSO 2:30 min", " - ", "IMG/Rest.jpg", "#"],
-            ["B1 - French Press", "3 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html"],
-            ["B2 - Curl Panca Inclinata", "3 x 10-12", "IMG/Inclinedcurl.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-curl.html"],
+            ["B1 - French Press", "3 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html", "dumbbell-skullcrusher"],
+            ["B2 - Curl Panca Inclinata", "3 x 10-12", "IMG/Inclinedcurl.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-curl.html", "dumbbell-incline-curl"],
             ["RIPOSO 2:30 min", " - ", "IMG/Rest.jpg", "#"],
-	        ["C1 - Pushdown corda", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html"],
-            ["C2 - Curl a Martello", "3 x 12-15", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html"],
+	        ["C1 - Pushdown corda", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html", "cable-rope-pushdown"],
+            ["C2 - Curl a Martello", "3 x 12-15", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html", "alternating-hammer-curl"],
 	        ["RIPOSO 2:30 min", " - ", "IMG/Rest.jpg", "#"],
-	        ["D1 - Wrist Curl", "3 x 12-15", "IMG/Wristcurl.jpg", "https://www.muscleandstrength.com/exercises/barbell-wrist-curl-over-bench.html"],
-            ["D2 - Reverse Wrist Curl", "3 x 12-15", "IMG/Reversewristcurl.jpg", "https://www.muscleandstrength.com/exercises/reverse-barbell-wrist-curl.html"]
+	        ["D1 - Wrist Curl", "3 x 12-15", "IMG/Wristcurl.jpg", "https://www.muscleandstrength.com/exercises/barbell-wrist-curl-over-bench.html", "barbell-wrist-curl"],
+            ["D2 - Reverse Wrist Curl", "3 x 12-15", "IMG/Reversewristcurl.jpg", "https://www.muscleandstrength.com/exercises/reverse-barbell-wrist-curl.html", "~dumbbell-wrist-extension"]
             ]
             }
             // ... puoi incollare qui tutti i giorni della tua scheda originale
@@ -223,11 +274,11 @@ const allWorkouts = {
 				dayImg: "IMG/Day 1A.jpg",              // percorso dell'immagine del giorno
 				warm: "Warm-up",
                ex: [
-                    ["1 - Pressa piana con bilanciere", "4 x 8-10", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/barbell-bench-press.html"],
-                    ["2 - Trazioni alla Sbarra", "3 x max", "IMG/Trazionisbarra.jpg", "https://www.muscleandstrength.com/exercises/pull-up"],
-                    ["3 - Rematore con bilanciere", "3 x 10-12", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/bent-over-barbell-row.html"],
-                    ["4 - T-Bar", "3 x 20-24", "IMG/Tbar.jpg", "https://www.muscleandstrength.com/exercises/bent-over-row.html"],
-                    ["5 - Fly manubri su panca inclinata", "3 x 10-12", "IMG/Inclinedumbbellfly.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-flys.html"],
+                    ["1 - Pressa piana con bilanciere", "4 x 8-10", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/barbell-bench-press.html", "barbell-bench-press"],
+                    ["2 - Trazioni alla Sbarra", "3 x max", "IMG/Trazionisbarra.jpg", "https://www.muscleandstrength.com/exercises/pull-up", "pull-ups"],
+                    ["3 - Rematore con bilanciere", "3 x 10-12", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/bent-over-barbell-row.html", "barbell-bent-over-row"],
+                    ["4 - T-Bar", "3 x 20-24", "IMG/Tbar.jpg", "https://www.muscleandstrength.com/exercises/bent-over-row.html", "landmine-t-bar-rows"],
+                    ["5 - Fly manubri su panca inclinata", "3 x 10-12", "IMG/Inclinedumbbellfly.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-flys.html", "dumbbell-incline-chest-fly"],
 					["6 - Pull Apart con Banda Elastica", "3 x 12", "IMG/Bandpullapart.jpeg", "https://youtu.be/nMB_zabRo74?si=cDVt8ZSB1YAWfWW6"],
                    ]
             },
@@ -236,11 +287,11 @@ const allWorkouts = {
                 dayImg: "IMG/Day 1B.jpg",
                warm: "Warm-up",
                 ex: [
-                    ["1 - French Press", "3 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html"],
-                    ["2 - Dip Tricipiti su panca", "3 x 14-16", "IMG/Dippanca.jpg", "https://www.muscleandstrength.com/exercises/tricep-bench-dip.html"],
+                    ["1 - French Press", "3 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html", "dumbbell-skullcrusher"],
+                    ["2 - Dip Tricipiti su panca", "3 x 14-16", "IMG/Dippanca.jpg", "https://www.muscleandstrength.com/exercises/tricep-bench-dip.html", "bench-dips"],
                     ["3 - Core AB Wheel Rollout", "3 x 10-12", "IMG/Corewheelrollout.jpg", "https://www.muscleandstrength.com/exercises/abdominal-barbell-rollouts.html"],
 					["4 - Plank su Palla Svizzera", "3 x 60sec", "IMG/Plankswissball.jpg", "https://www.muscleandstrength.com/exercises/swiss-ball-hover.html"],
-                    ["5- Hanging Leg Raises", "3 x 8-10", "IMG/Hanginglegraises.jpg", "https://www.muscleandstrength.com/exercises/hanging-leg-raise.html"],
+                    ["5- Hanging Leg Raises", "3 x 8-10", "IMG/Hanginglegraises.jpg", "https://www.muscleandstrength.com/exercises/hanging-leg-raise.html", "hanging-leg-raise"],
 					]
             },
 	
@@ -249,12 +300,12 @@ const allWorkouts = {
                 dayImg: "IMG/Day 2A.jpg",
                  warm: "Warm-up",
                 ex: [
-                    ["1 - Squat con Bilanciere", "3 x 8-10", "IMG/Barbellsquat.jpg", "https://www.muscleandstrength.com/exercises/front-squat.html"],
-					["2 - Romanian Deadlifts", "3 x 8-10", "IMG/Deadlift.jpg", "https://www.muscleandstrength.com/exercises/romanian-deadlift"],
-                    ["3 - Hack Squat", "3 x 10-12", "IMG/Hacksquat.jpg", "https://www.muscleandstrength.com/exercises/barbell-hack-squat.html"],
-					["4 - Dumbbell Military Press", "3 x 8-10", "IMG/Militarypress.jpg", "https://www.muscleandstrength.com/exercises/military-press.html"],
-                    ["5 - Alzate Laterali", "3 x 10-12", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html"],
-					["6 - Dumbbell Calf Raises", "3 x 16-20", "IMG/Calfraises.jpg", "https://www.muscleandstrength.com/exercises/standing-calf-raise.html"]
+                    ["1 - Squat con Bilanciere", "3 x 8-10", "IMG/Barbellsquat.jpg", "https://www.muscleandstrength.com/exercises/front-squat.html", "barbell-squat"],
+					["2 - Romanian Deadlifts", "3 x 8-10", "IMG/Deadlift.jpg", "https://www.muscleandstrength.com/exercises/romanian-deadlift", "barbell-romanian-deadlift"],
+                    ["3 - Hack Squat", "3 x 10-12", "IMG/Hacksquat.jpg", "https://www.muscleandstrength.com/exercises/barbell-hack-squat.html", "barbell-hack-squat"],
+					["4 - Dumbbell Military Press", "3 x 8-10", "IMG/Militarypress.jpg", "https://www.muscleandstrength.com/exercises/military-press.html", "standing-dumbbell-overhead-press"],
+                    ["5 - Alzate Laterali", "3 x 10-12", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html", "dumbbell-lateral-raise"],
+					["6 - Dumbbell Calf Raises", "3 x 16-20", "IMG/Calfraises.jpg", "https://www.muscleandstrength.com/exercises/standing-calf-raise.html", "~kettlebell-calf-raise"]
 		             ]
             },
  {
@@ -262,11 +313,11 @@ const allWorkouts = {
                 dayImg: "IMG/Day 2B.jpg",
                 warm: "Warm-up",
                 ex: [
-                    ["1 - Curl con Bilanciere", "3 x 10-12", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/standing-barbell-curl.html"],
-                    ["2 - Curl a Martello", "3 x 10-12", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html"],
-                    ["3 - Dragon Bench Flag", "3 x 12-14", "IMG/Dragonflag.jpg", "https://www.muscleandstrength.com/exercises/dragon-flag"],
-                    ["4 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html"],
-                    ["5 - V-Up", "3 x 10-12", "IMG/Vup.jpg", "https://www.muscleandstrength.com/exercises/floor-reach.html"]
+                    ["1 - Curl con Bilanciere", "3 x 10-12", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/standing-barbell-curl.html", "barbell-curl"],
+                    ["2 - Curl a Martello", "3 x 10-12", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html", "alternating-hammer-curl"],
+                    ["3 - Dragon Bench Flag", "3 x 12-14", "IMG/Dragonflag.jpg", "https://www.muscleandstrength.com/exercises/dragon-flag", "bench-dragon-flag"],
+                    ["4 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html", "dumbbell-russian-twist"],
+                    ["5 - V-Up", "3 x 10-12", "IMG/Vup.jpg", "https://www.muscleandstrength.com/exercises/floor-reach.html", "v-up"]
 			    ]
             },
             {
@@ -274,11 +325,11 @@ const allWorkouts = {
                 dayImg: "IMG/Day 3A.jpg",
                  warm: "Warm-up",
                 ex: [
-                ["1 - Chin-Up", "3 x max", "IMG/Trazionisbarra.jpg", "https://www.muscleandstrength.com/exercises/weighted-chin-up"],
-                ["2 - Pressa inclinata con bilanciere", "4 x 8-10", "IMG/Inclinebenchpress.jpg", "https://www.muscleandstrength.com/exercises/incline-bench-press.html"],
-                ["3 - Rematore a un braccio", "3 x 10-12/lato", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html"], 
-                ["4 - Pressa con manubri su panca piana ", "3 x 8-10", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-bench-press.html"],
-                ["5 - Low Pulley", "4 x 16-20", "IMG/Pulleybasso.jpg", "https://www.muscleandstrength.com/exercises/seated-row-using-rope.html"],	
+                ["1 - Chin-Up", "3 x max", "IMG/Trazionisbarra.jpg", "https://www.muscleandstrength.com/exercises/weighted-chin-up", "chin-ups"],
+                ["2 - Pressa inclinata con bilanciere", "4 x 8-10", "IMG/Inclinebenchpress.jpg", "https://www.muscleandstrength.com/exercises/incline-bench-press.html", "barbell-incline-bench-press"],
+                ["3 - Rematore a un braccio", "3 x 10-12/lato", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html", "dumbbell-single-arm-row"], 
+                ["4 - Pressa con manubri su panca piana ", "3 x 8-10", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-bench-press.html", "dumbbell-bench-press"],
+                ["5 - Low Pulley", "4 x 16-20", "IMG/Pulleybasso.jpg", "https://www.muscleandstrength.com/exercises/seated-row-using-rope.html", "machine-seated-cable-row"],	
              ]
             },
             {
@@ -286,9 +337,9 @@ const allWorkouts = {
                 dayImg: "IMG/Day 3B.jpg",
                 warm: "Warm-up", 
                 ex: [
-                ["1 - Estensioni dietro la nuca con manubrio", "3 x 8-10", "IMG/overheadtricepsextensions.jpg", "https://www.muscleandstrength.com/exercises/two-arm-dumbbell-extension.html"],
-                ["2 - Push Up a presa stretta 'A diamante'", "3 x max", "IMG/Pushup.jpg", "https://www.muscleandstrength.com/exercises/plyometric-clapping-push-up"],
-                ["3 - Knee Raises", "3 x 10-12", "IMG/kneeraises.jpeg", "https://www.muscleandstrength.com/exercises/hanging-knee-raise.html"],
+                ["1 - Estensioni dietro la nuca con manubrio", "3 x 8-10", "IMG/overheadtricepsextensions.jpg", "https://www.muscleandstrength.com/exercises/two-arm-dumbbell-extension.html", "dumbbell-seated-overhead-tricep-extension"],
+                ["2 - Push Up a presa stretta 'A diamante'", "3 x max", "IMG/Pushup.jpg", "https://www.muscleandstrength.com/exercises/plyometric-clapping-push-up", "diamond-push-ups"],
+                ["3 - Knee Raises", "3 x 10-12", "IMG/kneeraises.jpeg", "https://www.muscleandstrength.com/exercises/hanging-knee-raise.html", "hanging-knee-raises"],
                 ["4 - Good Morning da seduti", "3 x 10-12", "IMG/Goodmorning.jpeg", "https://www.muscleandstrength.com/exercises/seated-good-mornings.html"], 
                 ["5 - Landmine Rotations", "3 x 15", "IMG/Landminerotations.jpg", "https://www.muscleandstrength.com/exercises/landmine-rotation"]
 			 ]
@@ -299,12 +350,12 @@ const allWorkouts = {
                 dayImg: "IMG/Day 4A.jpg",
                  warm: "Warm-up",
                 ex: [
-                ["1 - Arnold Press", "3 x 10-12", "IMG/Arnoldpress.jpg", "https://www.muscleandstrength.com/exercises/seated-arnold-press.html"],
-                ["2 - Reverse Fly/Rear Delt Fly", "3 x 10-12", "IMG/Reversefly.jpeg", "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html"], 
-                ["3 - Landmine su un ginocchio", "3 x 10-12", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/single-arm-landmine-press"],
-                ["4 - Curl Panca Inclinata", "3 x 10-12", "IMG/Inclinedcurl.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-curl.html"],
-                ["5 - Curl concentrato", "3 x 10-12/lato", "IMG/Curlconcentrato.jpg", "https://www.muscleandstrength.com/exercises/concentration-cur.html"], 
-				["6 - Zottman Curl", "3 x 10-12", "IMG/ZottmanCurl.jpg", "https://www.muscleandstrength.com/exercises/seated-zottman-curl"],             
+                ["1 - Arnold Press", "3 x 10-12", "IMG/Arnoldpress.jpg", "https://www.muscleandstrength.com/exercises/seated-arnold-press.html", "arnold-press"],
+                ["2 - Reverse Fly/Rear Delt Fly", "3 x 10-12", "IMG/Reversefly.jpeg", "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html", "dumbbell-rear-delt-fly"], 
+                ["3 - Landmine su un ginocchio", "3 x 10-12", "IMG/Landmineonearm.jpg", "https://www.muscleandstrength.com/exercises/single-arm-landmine-press", "~single-arm-landmine-press"],
+                ["4 - Curl Panca Inclinata", "3 x 10-12", "IMG/Inclinedcurl.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-curl.html", "dumbbell-incline-curl"],
+                ["5 - Curl concentrato", "3 x 10-12/lato", "IMG/Curlconcentrato.jpg", "https://www.muscleandstrength.com/exercises/concentration-cur.html", "dumbbell-concentration-curl"], 
+				["6 - Zottman Curl", "3 x 10-12", "", "https://www.muscleandstrength.com/exercises/seated-zottman-curl", "zottman-curl"],             
 				]
             },
 			{                 
@@ -312,12 +363,12 @@ const allWorkouts = {
                 dayImg: "IMG/Day 4B.jpg",
                warm: "Warm-up",
                 ex: [
-                ["1 - Affondi alternati indietro con manubri", "3 x 10-12/lato", "IMG/Affondialternati.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lunge.html"], 
-                ["2 - Squat ri con manubri", "3 x 8-10", "IMG/riansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-rian-squat.html"],
-                ["3 - Polpacci su Palla Svizzera", "3 x 15", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/exercise-ball-on-the-wall-calf-raise.html"],		
-                ["4 - Side Plank", "3 x 60s", "IMG/Sideplank.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html"],
-				["5 - Leg Curl su Palla Svizzera", "3 x 15", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/exercise-ball-hamstring-curl"],
-				["6 - Ponte Glutei con Bilanciere", "3 x 20", "IMG/Ponteglutei.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html"]            
+                ["1 - Affondi alternati indietro con manubri", "3 x 10-12/lato", "IMG/Affondialternati.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lunge.html", "dumbbell-reverse-lunge"], 
+                ["2 - Squat bulgari con manubri", "3 x 8-10", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html", "dumbbell-bulgarian-split-squat"],
+                ["3 - Polpacci su Palla Svizzera", "3 x 15", "", "https://www.muscleandstrength.com/exercises/exercise-ball-on-the-wall-calf-raise.html"],		
+                ["4 - Side Plank", "3 x 60s", "IMG/Sideplank.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html", "elbow-side-plank"],
+				["5 - Leg Curl su Palla Svizzera", "3 x 15", "", "https://www.muscleandstrength.com/exercises/exercise-ball-hamstring-curl", "stability-ball-leg-curl"],
+				["6 - Ponte Glutei con Bilanciere", "3 x 20", "IMG/Ponteglutei.jpg", "https://www.muscleandstrength.com/exercises/barbell-glute-bridge", "barbell-glute-bridge"]            
 				]
             },
 			
@@ -327,14 +378,14 @@ const allWorkouts = {
                 warm: "Warm-up",
                 ex: [
                 ["1 - Plank su Palla Svizzera", "3 x 60sec", "IMG/Plank.jpg", "https://www.muscleandstrength.com/exercises/swiss-ball-hover.html"],
-                ["2 - Hanging Leg Raises", "3 x 8-10", "IMG/Hanginglegraises.jpg", "https://www.muscleandstrength.com/exercises/hanging-leg-raise.html"],
-                ["3 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html"],
-                ["4 - Jackknife su Panca", "3 x 10-12", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/bench-jack-knife.html"],
+                ["2 - Hanging Leg Raises", "3 x 8-10", "IMG/Hanginglegraises.jpg", "https://www.muscleandstrength.com/exercises/hanging-leg-raise.html", "hanging-leg-raise"],
+                ["3 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html", "dumbbell-russian-twist"],
+                ["4 - Jackknife su Panca", "3 x 10-12", "IMG/Jacknifepallasvizzera.jpg", "https://www.muscleandstrength.com/exercises/bench-jack-knife.html"],
                 ["5 - Core AB Wheel Rollout", "3 x 10-12", "IMG/Corewheelrollout.jpg", "https://www.muscleandstrength.com/exercises/abdominal-barbell-rollouts.html"],   
                 ["6 - Good Morning da seduti", "3 x 10-12", "IMG/Goodmorning.jpeg", "https://www.muscleandstrength.com/exercises/seated-good-mornings.html"], 
-                ["7 - Landmine Rotations", "3 x 15", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/landmine-rotation"],
-                ["8 - Side Plank", "3 x 60s", "IMG/Sideplank.jpg", "https://www.muscleandstrength.com/exercises/barbell-hip-thrust"],
-				["9 - Ponte Glutei con Bilanciere", "3 x 20", "IMG/Ponteglutei.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html"]	
+                ["7 - Landmine Rotations", "3 x 15", "IMG/Landminerotations.jpg", "https://www.muscleandstrength.com/exercises/landmine-rotation"],
+                ["8 - Side Plank", "3 x 60s", "IMG/Sideplank.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html", "elbow-side-plank"],
+				["9 - Ponte Glutei con Bilanciere", "3 x 20", "IMG/Ponteglutei.jpg", "https://www.muscleandstrength.com/exercises/barbell-glute-bridge", "barbell-glute-bridge"]	
                 ]
             }
         ]
@@ -347,15 +398,15 @@ const allWorkouts = {
                 dayImg: "IMG/SCHIENA TRAPEZI BICIPITI.jpeg",
                 warm: "Riscaldamento: 1-2 serie al 70-80% del carico di lavoro · Cardio 20-30 min dopo i pesi (3 volte/sett.)",
                 ex: [
-                    ["1 - Lat machine a presa larga", "3 x 12-15", "IMG/Latmachineavanti.jpg", "https://www.muscleandstrength.com/exercises/wide-grip-pull-down"],
-                    ["1b - ALT: Trazioni alla sbarra presa larga", "3 x 12-15", "IMG/Trazionisbarra.jpg", "https://www.muscleandstrength.com/exercises/pull-up"],
-                    ["2 - Rematore con manubri", "3 x 12-15", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html"],
-                    ["3 - Iperestensioni della schiena", "3 x 12-15", "IMG/Hyperextension.jpeg", "https://www.muscleandstrength.com/exercises/hyperextension.html"],
-                    ["3b - ALT: Superman a terra", "3 x 12-15", "IMG/Superman.jpeg", "https://www.muscleandstrength.com/exercises/superman"],
-                    ["4 - Scrollate con manubri", "3 x 12-15", "IMG/Dumbell Shrug.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-shrugs.html"],
-                    ["5 - Curl con bilanciere in piedi", "3 x 12-15", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/standing-barbell-curl.html"],
-                    ["6 - Curl concentrato con manubrio", "3 x 12-15/lato", "IMG/Curlconcentrato.jpg", "https://www.muscleandstrength.com/exercises/concentration-cur.html"],
-                    ["7 - Crunch addominale disteso", "3 x 20-25", "IMG/ABCrunch.jpeg", "https://www.muscleandstrength.com/exercises/ab-crunch"]
+                    ["1 - Lat machine a presa larga", "3 x 12-15", "IMG/Latmachineavanti.jpg", "https://www.muscleandstrength.com/exercises/wide-grip-pull-down", "wide-grip-lat-pulldown"],
+                    ["1b - ALT: Trazioni alla sbarra presa larga", "3 x 12-15", "IMG/Trazionisbarra.jpg", "https://www.muscleandstrength.com/exercises/pull-up", "wide-grip-pull-up"],
+                    ["2 - Rematore con manubri", "3 x 12-15", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html", "dumbbell-single-arm-row"],
+                    ["3 - Iperestensioni della schiena", "3 x 12-15", "IMG/Hyperextension.jpeg", "https://www.muscleandstrength.com/exercises/hyperextension.html", "back-extension"],
+                    ["3b - ALT: Superman a terra", "3 x 12-15", "IMG/Superman.jpeg", "https://www.muscleandstrength.com/exercises/superman", "supermans"],
+                    ["4 - Scrollate con manubri", "3 x 12-15", "IMG/Dumbell Shrug.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-shrugs.html", "dumbbell-shrug"],
+                    ["5 - Curl con bilanciere in piedi", "3 x 12-15", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/standing-barbell-curl.html", "barbell-curl"],
+                    ["6 - Curl concentrato con manubrio", "3 x 12-15/lato", "IMG/Curlconcentrato.jpg", "https://www.muscleandstrength.com/exercises/concentration-cur.html", "dumbbell-concentration-curl"],
+                    ["7 - Crunch addominale disteso", "3 x 20-25", "IMG/ABCrunch.jpeg", "https://www.muscleandstrength.com/exercises/ab-crunch", "crunches"]
                 ]
             },
             {
@@ -363,14 +414,14 @@ const allWorkouts = {
                 dayImg: "IMG/PETTO SPALLE TRICIPITI.jpeg",
                 warm: "Riscaldamento: 1-2 serie al 70-80% del carico di lavoro · Cardio 20-30 min dopo i pesi (3 volte/sett.)",
                 ex: [
-                    ["1 - Distensioni panca orizzontale con manubri", "3 x 12-15", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-bench-press.html"],
-                    ["2 - Distensioni panca inclinata con manubri", "3 x 12-15", "IMG/Spintemanubri.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-bench-press.html"],
-                    ["3 - Croci con manubri su panca piana", "3 x 12-15", "IMG/Croci su panca.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html"],
-                    ["4 - Lento dietro la nuca con bilanciere", "3 x 12-15", "IMG/Lento dietro.jpeg", "https://www.muscleandstrength.com/exercises/seated-barbell-press-behind-neck.html"],
-                    ["5 - Alzate laterali con manubri", "3 x 12-15", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html"],
-                    ["6 - Push-down al cavo con corda per tricipiti", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html"],
-                    ["6b - ALT: Kickback con manubri", "3 x 12-15/lato", "IMG/Dumbbellkickback.jpg", "https://www.muscleandstrength.com/exercises/tricep-kickback.html"],
-                    ["7 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html"]
+                    ["1 - Distensioni panca orizzontale con manubri", "3 x 12-15", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-bench-press.html", "dumbbell-bench-press"],
+                    ["2 - Distensioni panca inclinata con manubri", "3 x 12-15", "IMG/Spintemanubri.jpg", "https://www.muscleandstrength.com/exercises/incline-dumbbell-bench-press.html", "dumbbell-incline-bench-press"],
+                    ["3 - Croci con manubri su panca piana", "3 x 12-15", "IMG/Croci su panca.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html", "dumbbell-chest-fly"],
+                    ["4 - Lento dietro la nuca con bilanciere", "3 x 12-15", "IMG/Lento dietro.jpeg", "https://www.muscleandstrength.com/exercises/seated-barbell-press-behind-neck.html", "~behind-the-neck-press"],
+                    ["5 - Alzate laterali con manubri", "3 x 12-15", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html", "dumbbell-lateral-raise"],
+                    ["6 - Push-down al cavo con corda per tricipiti", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html", "cable-rope-pushdown"],
+                    ["6b - ALT: Kickback con manubri", "3 x 12-15/lato", "IMG/Dumbbellkickback.jpg", "https://www.muscleandstrength.com/exercises/tricep-kickback.html", "dumbbell-tricep-kickback"],
+                    ["7 - Russian Twists", "3 x 30-32", "IMG/Russiantwists.jpg", "https://www.muscleandstrength.com/exercises/russian-twist.html", "dumbbell-russian-twist"]
                 ]
             },
             {
@@ -378,12 +429,12 @@ const allWorkouts = {
                 dayImg: "IMG/QUADRICIPITI FEMORALI POLPACCI.jpeg",
                 warm: "Riscaldamento: 1-2 serie al 70-80% del carico di lavoro · Cardio 20-30 min dopo i pesi (3 volte/sett.)",
                 ex: [
-                    ["1 - Hack Squat", "3 x 10-12", "IMG/Hacksquat.jpg", "https://www.muscleandstrength.com/exercises/barbell-hack-squat.html"],
+                    ["1 - Hack Squat", "3 x 10-12", "IMG/Hacksquat.jpg", "https://www.muscleandstrength.com/exercises/barbell-hack-squat.html", "barbell-hack-squat"],
                     ["2 - Good Morning da seduti", "3 x 10-12", "IMG/Goodmorning.jpeg", "https://www.muscleandstrength.com/exercises/seated-good-mornings.html"], 
-                    ["3 - Affondi bulgari con manubri", "3 x 12-15/lato", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html"],
-                    ["4 - Leg Curl con manubrio sdraiato o panca", "3 x 12-15", "IMG/Legraisessdraiato.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-hamstring-curl.html"],
-                    ["5 - Polpacci Donkey", "3 x 12-15", "IMG/Polpacciodonkey.jpeg", "https://www.muscleandstrength.com/exercises/donkey-calf-raise.html"],
-                    ["6 - Calf Raise su gradino con manubrio", "3 x 12-15/lato", "IMG/Calfraises.jpg", "https://www.muscleandstrength.com/exercises/standing-calf-raise.html"],
+                    ["3 - Affondi bulgari con manubri", "3 x 12-15/lato", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html", "dumbbell-bulgarian-split-squat"],
+                    ["4 - Leg Curl con manubrio sdraiato o panca", "3 x 12-15", "IMG/Legraisessdraiato.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-hamstring-curl.html", "dumbbell-leg-curl"],
+                    ["5 - Polpacci Donkey", "3 x 12-15", "IMG/Polpacciodonkey.jpeg", "https://www.muscleandstrength.com/exercises/donkey-calf-raise.html", "bodyweight-donkey-calf-raise"],
+                    ["6 - Calf Raise su gradino con manubrio", "3 x 12-15/lato", "IMG/Calfraises.jpg", "https://www.muscleandstrength.com/exercises/standing-calf-raise.html", "~dumbbell-single-leg-calf-raise"],
                     ["7 - Crunch Twist distesi", "3 x 15-20/lato", "IMG/ABCrunch.jpeg", "https://www.muscleandstrength.com/exercises/twisting-floor-crunch.html"]
                 ]
             },
@@ -392,13 +443,13 @@ const allWorkouts = {
                 dayImg: "IMG/PETTO SPALLE.jpeg",
                 warm: "Riscaldamento: 2-3 serie al 70-80% del carico · Cardio 20-30 min dopo i pesi (4 volte/sett.) · Ogni serie ad esaurimento positivo nel range",
                 ex: [
-                    ["1 - Distensioni panca inclinata con bilanciere", "3 x 8-10", "IMG/Inclinebenchpress.jpg", "https://www.muscleandstrength.com/exercises/incline-bench-press.html"],
-                    ["2 - Croci con manubri su panca piana", "3 x 8-10", "IMG/Croci su panca.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html"],
-                    ["3 - Distensioni panca orizzontale con bilanciere", "3 x 8-10", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/barbell-bench-press.html"],
-                    ["4 - Distensioni da seduto con manubri", "3 x 8-10", "IMG/Militarypress.jpg", "https://www.muscleandstrength.com/exercises/military-press.html"],
-                    ["5 - Alzate laterali con manubrio", "3 x 8-10/lato", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html"],
-                    ["6 - Alzate laterali piegati in avanti", "3 x 8-10", "IMG/Reversefly.jpeg", "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html"],
-                    ["7 - Ponte Glutei con Bilanciere", "3 x 20", "IMG/Ponteglutei.jpg", "https://www.muscleandstrength.com/exercises/side-hover.html"]
+                    ["1 - Distensioni panca inclinata con bilanciere", "3 x 8-10", "IMG/Inclinebenchpress.jpg", "https://www.muscleandstrength.com/exercises/incline-bench-press.html", "barbell-incline-bench-press"],
+                    ["2 - Croci con manubri su panca piana", "3 x 8-10", "IMG/Croci su panca.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-flys.html", "dumbbell-chest-fly"],
+                    ["3 - Distensioni panca orizzontale con bilanciere", "3 x 8-10", "IMG/Benchpress.jpg", "https://www.muscleandstrength.com/exercises/barbell-bench-press.html", "barbell-bench-press"],
+                    ["4 - Distensioni da seduto con manubri", "3 x 8-10", "IMG/Militarypress.jpg", "https://www.muscleandstrength.com/exercises/military-press.html", "dumbbell-seated-overhead-press"],
+                    ["5 - Alzate laterali con manubrio", "3 x 8-10/lato", "IMG/Lateralraises.jpg", "https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html", "dumbbell-lateral-raise"],
+                    ["6 - Alzate laterali piegati in avanti", "3 x 8-10", "IMG/Reversefly.jpeg", "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html", "dumbbell-rear-delt-fly"],
+                    ["7 - Ponte Glutei con Bilanciere", "3 x 20", "IMG/Ponteglutei.jpg", "https://www.muscleandstrength.com/exercises/barbell-glute-bridge", "barbell-glute-bridge"]
                 ]
             },
             {
@@ -406,13 +457,13 @@ const allWorkouts = {
                 dayImg: "IMG/SCHIENA TRAPEZI.jpeg",
                 warm: "Riscaldamento: 2-3 serie al 70-80% del carico · Cardio 20-30 min dopo i pesi (4 volte/sett.) · Ogni serie ad esaurimento positivo nel range",
                 ex: [
-                    ["1 - Trazioni alla sbarra presa stretta", "3 x max", "IMG/Trazionisbarra.jpg", yt("close grip pull up form")],
-                    ["2 - Rematore con bilanciere", "3 x 8-10", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/bent-over-barbell-row.html"],
-                    ["3 - Stacco da terra con bilanciere", "3 x 10-12", "IMG/Deadlift.jpg", "https://www.muscleandstrength.com/exercises/deadlifts.html"],
-                    ["4 - Pullover con manubrio su panca", "3 x 8-10", "IMG/Dumbbellpullover.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-pullover.html"],
-                    ["5 - Scrollate con manubri", "3 x 8-10", "IMG/Dumbbellshrug.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-shrugs.html"],
-                    ["6 - Sit-Up su panca declinata", "3 x max", "IMG/Situp.jpg", yt("decline bench sit up")],
-                    ["6b - ALT: Sit-Up a terra con piedi bloccati", "3 x max", "IMG/Situp.jpg", "https://www.muscleandstrength.com/exercises/sit-up.html"],
+                    ["1 - Trazioni alla sbarra presa stretta", "3 x max", "IMG/Trazionisbarra.jpg", yt("close grip pull up form"), "~neutral-grip-pull-up"],
+                    ["2 - Rematore con bilanciere", "3 x 8-10", "IMG/Rematore.jpg", "https://www.muscleandstrength.com/exercises/bent-over-barbell-row.html", "barbell-bent-over-row"],
+                    ["3 - Stacco da terra con bilanciere", "3 x 10-12", "IMG/Deadlift.jpg", "https://www.muscleandstrength.com/exercises/deadlifts.html", "barbell-deadlift"],
+                    ["4 - Pullover con manubrio su panca", "3 x 8-10", "IMG/Dumbbellpullover.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-pullover.html", "dumbbell-pullover"],
+                    ["5 - Scrollate con manubri", "3 x 8-10", "IMG/Dumbbellshrug.jpeg", "https://www.muscleandstrength.com/exercises/dumbbell-shrugs.html", "dumbbell-shrug"],
+                    ["6 - Sit-Up su panca declinata", "3 x max", "IMG/Situp.jpg", yt("decline bench sit up"), "decline-sit-up"],
+                    ["6b - ALT: Sit-Up a terra con piedi bloccati", "3 x max", "IMG/Situp.jpg", "https://www.muscleandstrength.com/exercises/sit-up.html", "sit-up"],
                     ["7 - Core AB Wheel Rollout", "3 x 10-12", "IMG/Corewheelrollout.jpg", "https://www.muscleandstrength.com/exercises/abdominal-barbell-rollouts.html"]
                 ]
             },
@@ -421,13 +472,13 @@ const allWorkouts = {
                 dayImg: "IMG/BICIPITI TRICIPITI.jpeg",
                 warm: "Riscaldamento: 2-3 serie al 70-80% del carico · Cardio 20-30 min dopo i pesi (4 volte/sett.) · Ogni serie ad esaurimento positivo nel range",
                 ex: [
-                    ["1 - Estensione Tricipiti (French Press)", "2 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html"],
-                    ["2 - Pushdown Tricipiti con corda", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html"],
-                    ["3 - Estensioni sopra la testa con manubrio", "3 x 8-10", "IMG/overheadtricepsextensions.jpg", "https://www.muscleandstrength.com/exercises/two-arm-dumbbell-extension.html"],
-                    ["4 - Curl con manubri in piedi", "3 x 8-10/lato", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/standing-dumbbell-curl.html"],
-                    ["5 - Curl concentrato con manubrio", "3 x 12-15/lato", "IMG/Curlconcentrato.jpg", "https://www.muscleandstrength.com/exercises/concentration-cur.html"],
-                    ["6 - Curl a Martello con manubri", "3 x max", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html"],
-                    ["7 - Crunch a terra con disco al petto", "4 x 15-20", "IMG/a.jpg", yt("weighted crunch plate")]
+                    ["1 - Estensione Tricipiti (French Press)", "2 x 10-12", "IMG/Floorfrenchpress.jpg", "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html", "dumbbell-skullcrusher"],
+                    ["2 - Pushdown Tricipiti con corda", "3 x 12-15", "IMG/Ropepushdown.jpg", "https://www.muscleandstrength.com/exercises/tricep-extension.html", "cable-rope-pushdown"],
+                    ["3 - Estensioni sopra la testa con manubrio", "3 x 8-10", "IMG/overheadtricepsextensions.jpg", "https://www.muscleandstrength.com/exercises/two-arm-dumbbell-extension.html", "dumbbell-seated-overhead-tricep-extension"],
+                    ["4 - Curl con manubri in piedi", "3 x 8-10/lato", "IMG/Dumbbellcurl.jpg", "https://www.muscleandstrength.com/exercises/standing-dumbbell-curl.html", "dumbbell-curl"],
+                    ["5 - Curl concentrato con manubrio", "3 x 12-15/lato", "IMG/Curlconcentrato.jpg", "https://www.muscleandstrength.com/exercises/concentration-cur.html", "dumbbell-concentration-curl"],
+                    ["6 - Curl a Martello con manubri", "3 x max", "IMG/Dumbbelhammercurl.jpg", "https://www.muscleandstrength.com/exercises/alternate-standing-hammer-curl.html", "alternating-hammer-curl"],
+                    ["7 - Crunch a terra con disco al petto", "4 x 15-20", "IMG/ABCrunch.jpeg", yt("weighted crunch plate"), "~crunches"]
                 ]
             },
             {
@@ -435,14 +486,14 @@ const allWorkouts = {
                 dayImg: "IMG/QUADRICIPITI FEMORALI POLPACCI.jpeg",
                 warm: "Riscaldamento: 2-3 serie al 70-80% del carico · Cardio 20-30 min dopo i pesi (4 volte/sett.) · Ogni serie ad esaurimento positivo nel range",
                 ex: [
-                    ["1 - Squat con bilanciere", "3 x 8-10", "IMG/Barbellsquat.jpg", yt("barbell back squat form")],
-                    ["2 -Affondi bulgari con manubrio", "3 x 8-10", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html"],
-                    ["3 - Stacco da terra a gambe tese", "3 x 8-10", "IMG/Deadlift.jpg", yt("stiff leg deadlift form")],
-                    ["4 - Leg Curl seduto con manubrio", "3 x 8-10", "IMG/a.jpg", yt("seated leg curl form")],
-                    ["4b - ALT: Nordic Curl", "3 x 8-10", "IMG/a.jpg", yt("nordic hamstring curl")],
-                    ["5 - Calf Raise in piedi con bilanciere", "3 x 8-10", "IMG/Calfraises.jpg", yt("barbell standing calf raise")],
-                    ["6 - Calf Raise da seduto con manubri", "3 x max", "IMG/Seatedcalfraises.jpeg", "https://www.muscleandstrength.com/exercises/seated-dumbbell-calf-raise.html"],
-                    ["7 - Crunch inverso", "4 x max", "IMG/a.jpg", "https://www.muscleandstrength.com/exercises/reverse-crunch-to-dead-bug"]
+                    ["1 - Squat con bilanciere", "3 x 8-10", "IMG/Barbellsquat.jpg", yt("barbell back squat form"), "barbell-squat"],
+                    ["2 -Affondi bulgari con manubrio", "3 x 8-10", "IMG/Bulgariansplitsquat.jpg", "https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html", "dumbbell-bulgarian-split-squat"],
+                    ["3 - Stacco da terra a gambe tese", "3 x 8-10", "IMG/Deadlift.jpg", yt("stiff leg deadlift form"), "barbell-stiff-leg-deadlifts"],
+                    ["4 - Leg Curl seduto con manubrio", "3 x 8-10", "", yt("seated leg curl form")],
+                    ["4b - ALT: Nordic Curl", "3 x 8-10", "", yt("nordic hamstring curl"), "nordic-hamstring-curl"],
+                    ["5 - Calf Raise in piedi con bilanciere", "3 x 8-10", "IMG/Calfraises.jpg", yt("barbell standing calf raise"), "~smith-machine-calf-raise"],
+                    ["6 - Calf Raise da seduto con manubri", "3 x max", "IMG/Seatedcalfraises.jpeg", "https://www.muscleandstrength.com/exercises/seated-dumbbell-calf-raise.html", "seated-calf-raise"],
+                    ["7 - Crunch inverso", "4 x max", "", "https://www.muscleandstrength.com/exercises/reverse-crunch-to-dead-bug", "reverse-crunch"]
                 ]
             }
         ]
@@ -466,7 +517,7 @@ function render(){
         const dayImgSrc = w.dayImg || 'IMG/default-day.jpg';
         let html = `<div class="day-card">
             <div class="day-header" onclick="openImage('${w.day}','${dayImgSrc}')">
-                <img class="day-thumb" src="${dayImgSrc}" alt="${w.day}" onerror="this.style.display='none'">
+                <img class="day-thumb" src="${dayImgSrc}" alt="${w.day}" onerror="this.style.display='none';this.parentNode.onclick=null;this.parentNode.style.cursor='default'">
                 <span class="day-title">${w.day}</span>
             </div>
             <div class="warmup">${w.warm}</div>
@@ -475,7 +526,7 @@ function render(){
                     <tr>
                         <th class="th-ex">Esercizio</th>
                         <th>Target</th>
-                        <th>Video</th>
+                        <th>3D / Video</th>
                         <th>Kg</th>
                         <th>Reps</th>
                         <th>Volume</th>
@@ -491,10 +542,16 @@ function render(){
             const vol = (wv && rv) ? (parseFloat(wv) * parseFloat(rv)) : 0;
             dayTot += vol;
             const manualLink = e[3] || "#";
+            const id3d = (e[4] || '').replace('~', '');
+            const media = id3d
+                ? `<button type="button" class="thumb3d" onclick="open3D(${d},${i})" aria-label="Apri in 3D: ${e[0]}"><img src="IMG/3D/${id3d}.webp" width="96" height="96" loading="lazy" alt=""><span>3D</span></button>`
+                : manualLink !== "#" ? `<a href="${manualLink}" target="_blank" class="video-link">Video</a>` : '-';
+            // Il nome apre la foto; se la foto manca apre il 3D
+            const nameAction = e[2] ? `openPhoto(${d},${i})` : id3d ? `open3D(${d},${i})` : '';
             html += `<tr class="${e[0].includes('ALT:') ? 'alt-row' : ''}">
-                <td class="td-ex"><span class="ex-name" onclick="openImage('${e[0]}','${e[2]}')">${e[0]}</span></td>
+                <td class="td-ex"><span class="ex-name" ${nameAction ? `onclick="${nameAction}"` : 'style="cursor:default;text-decoration:none"'}>${e[0]}</span></td>
                 <td style="color:#7f8c8d; font-size:0.8rem">${e[1]}</td>
-                <td>${manualLink !== "#" ? `<a href="${manualLink}" target="_blank" class="video-link">Video</a>` : '-'}</td>
+                <td>${media}</td>
                 <td><input type="number" id="w-${d}-${i}" value="${wv}" oninput="updateValues(${d},${i})"></td>
                 <td><input type="number" id="r-${d}-${i}" value="${rv}" oninput="updateValues(${d},${i})"></td>
                 <td><span class="vol-display" id="v-${d}-${i}">${vol.toFixed(1)}</span></td>
@@ -564,6 +621,34 @@ function updateGlobalTotal(){
 }
 
 
+function openPhoto(d, i){
+    const e = allWorkouts[currentWorkoutID].days[d].ex[i];
+    openImage(e[0], e[2]);
+}
+let opener3D = null;
+function open3D(d, i){
+    const e = allWorkouts[currentWorkoutID].days[d].ex[i];
+    opener3D = document.activeElement;
+    document.getElementById('title3d').innerText = e[0];
+    document.getElementById('similar3d').style.display = e[4].startsWith('~') ? '' : 'none';
+    // Un iframe nuovo ogni volta: non sporca la cronologia del browser
+    const f = document.createElement('iframe');
+    f.title = 'Animazione 3D: ' + e[0];
+    f.src = SITO_3D + '#' + e[4].replace('~', '') + '/male';
+    document.getElementById('frame3d').replaceChildren(f);
+    document.getElementById('modal3d').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('close3d').focus();
+}
+function close3D(){
+    document.getElementById('modal3d').classList.remove('open');
+    document.getElementById('frame3d').replaceChildren();
+    document.body.style.overflow = '';
+    if (opener3D) opener3D.focus();
+}
+document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && document.getElementById('modal3d').classList.contains('open')) close3D();
+});
 function openImage(t,s){
 
     document.getElementById('exTitle').innerText=t;
