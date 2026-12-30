@@ -1,4 +1,4 @@
-Player 3D, modelli e motore dei movimenti: TalktoFit 3D Exercises (player modificato: testi in italiano, descrizioni in meta.json).
+Player 3D, modelli e motore dei movimenti: TalktoFit 3D Exercises (player modificato: interfaccia semplificata, descrizioni in meta.json).
 I 15 movimenti di questa cartella sono stati aggiunti per Workouts Tracker.
 
 Miniature generate da TalktoFit 3D Exercises

@@ -4,32 +4,32 @@
   "name": "Flutter Kicks",
   "muscles": [
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 1.0
    },
    {
-    "name": "Flessori anca",
+    "name": "Hip Flexors",
     "share": 0.8
    },
    {
-    "name": "Quadricipiti",
+    "name": "Quads",
     "share": 0.3
    }
   ],
   "mistakes": [
    {
     "id": "arch",
-    "label": "La zona lombare si stacca da terra",
+    "label": "Lower back lifts off the floor",
     "region": "back"
    },
    {
     "id": "high",
-    "label": "Gambe troppo alte",
+    "label": "Legs are too high",
     "region": "hips"
    },
    {
     "id": "bent",
-    "label": "Ginocchia piegate",
+    "label": "Knees are bent",
     "region": "knees"
    }
   ],
@@ -38,31 +38,31 @@
  },
  {
   "id": "floor-twist-crunch",
-  "name": "Crunch Twist",
+  "name": "Twisting Crunch",
   "muscles": [
    {
-    "name": "Obliqui",
+    "name": "Obliques",
     "share": 1.0
    },
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 0.9
    }
   ],
   "mistakes": [
    {
     "id": "neck",
-    "label": "Le mani tirano il collo",
+    "label": "Hands pull on the neck",
     "region": "neck"
    },
    {
     "id": "arms",
-    "label": "Il busto non ruota",
+    "label": "Torso does not rotate",
     "region": "torso"
    },
    {
     "id": "tempo",
-    "label": "Movimento troppo veloce",
+    "label": "Moving too fast",
     "region": "torso"
    }
   ],
@@ -71,35 +71,35 @@
  },
  {
   "id": "bench-twist-crunch",
-  "name": "Crunch Alternati, gambe su panca",
+  "name": "Twisting Bench Crunch",
   "muscles": [
    {
-    "name": "Obliqui",
+    "name": "Obliques",
     "share": 1.0
    },
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 0.9
    },
    {
-    "name": "Flessori anca",
+    "name": "Hip Flexors",
     "share": 0.2
    }
   ],
   "mistakes": [
    {
     "id": "neck",
-    "label": "Le mani tirano il collo",
+    "label": "Hands pull on the neck",
     "region": "neck"
    },
    {
     "id": "arms",
-    "label": "Il busto non ruota",
+    "label": "Torso does not rotate",
     "region": "torso"
    },
    {
     "id": "tempo",
-    "label": "Movimento troppo veloce",
+    "label": "Moving too fast",
     "region": "torso"
    }
   ],
@@ -108,31 +108,31 @@
  },
  {
   "id": "side-crunch",
-  "name": "Crunch Laterali",
+  "name": "Side Crunch",
   "muscles": [
    {
-    "name": "Obliqui",
+    "name": "Obliques",
     "share": 1.0
    },
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 0.7
    }
   ],
   "mistakes": [
    {
     "id": "roll",
-    "label": "Il busto ruota in avanti",
+    "label": "Torso rolls forward",
     "region": "torso"
    },
    {
     "id": "neck",
-    "label": "La mano tira il collo",
+    "label": "Hand pulls on the neck",
     "region": "neck"
    },
    {
     "id": "tempo",
-    "label": "Movimento troppo veloce",
+    "label": "Moving too fast",
     "region": "torso"
    }
   ],
@@ -141,39 +141,39 @@
  },
  {
   "id": "ab-wheel-rollout",
-  "name": "AB Wheel Rollout",
+  "name": "Ab Wheel Rollout",
   "muscles": [
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 1.0
    },
    {
-    "name": "Dorsali",
+    "name": "Lats",
     "share": 0.6
    },
    {
-    "name": "Tricipiti",
+    "name": "Triceps",
     "share": 0.4
    },
    {
-    "name": "Deltoidi anteriori",
+    "name": "Front Delts",
     "share": 0.4
    }
   ],
   "mistakes": [
    {
     "id": "sag",
-    "label": "Il bacino cede e la schiena si inarca",
+    "label": "Hips sag and back arches",
     "region": "hips"
    },
    {
     "id": "half",
-    "label": "Discesa troppo corta",
+    "label": "Not lowering far enough",
     "region": "shoulders"
    },
    {
     "id": "neck",
-    "label": "La testa cade in avanti",
+    "label": "Head drops forward",
     "region": "neck"
    }
   ],
@@ -182,35 +182,35 @@
  },
  {
   "id": "stability-ball-jackknife",
-  "name": "Jackknife su palla svizzera",
+  "name": "Stability Ball Jackknife",
   "muscles": [
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 1.0
    },
    {
-    "name": "Flessori anca",
+    "name": "Hip Flexors",
     "share": 0.8
    },
    {
-    "name": "Deltoidi anteriori",
+    "name": "Front Delts",
     "share": 0.5
    }
   ],
   "mistakes": [
    {
     "id": "sag",
-    "label": "Il bacino cede",
+    "label": "Hips sag",
     "region": "hips"
    },
    {
     "id": "half",
-    "label": "Ginocchia portate avanti solo in parte",
+    "label": "Knees do not come in far enough",
     "region": "hips"
    },
    {
     "id": "neck",
-    "label": "La testa cade",
+    "label": "Head drops",
     "region": "neck"
    }
   ],
@@ -219,39 +219,39 @@
  },
  {
   "id": "stability-ball-plank",
-  "name": "Plank su palla svizzera",
+  "name": "Stability Ball Plank",
   "muscles": [
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 1.0
    },
    {
-    "name": "Deltoidi anteriori",
+    "name": "Front Delts",
     "share": 0.5
    },
    {
-    "name": "Obliqui",
+    "name": "Obliques",
     "share": 0.5
    },
    {
-    "name": "Glutei",
+    "name": "Glutes",
     "share": 0.3
    }
   ],
   "mistakes": [
    {
     "id": "sag",
-    "label": "Il bacino cede",
+    "label": "Hips sag",
     "region": "hips"
    },
    {
     "id": "pike",
-    "label": "Bacino troppo alto",
+    "label": "Hips are too high",
     "region": "hips"
    },
    {
     "id": "neck",
-    "label": "La testa cade in avanti",
+    "label": "Head drops forward",
     "region": "neck"
    }
   ],
@@ -260,27 +260,27 @@
  },
  {
   "id": "stability-ball-wall-calf-raise",
-  "name": "Polpacci con palla svizzera al muro",
+  "name": "Stability Ball Wall Calf Raise",
   "muscles": [
    {
-    "name": "Polpacci",
+    "name": "Calves",
     "share": 1.0
    }
   ],
   "mistakes": [
    {
     "id": "half",
-    "label": "Salita incompleta",
+    "label": "Not rising all the way",
     "region": "feet"
    },
    {
     "id": "knees",
-    "label": "Le ginocchia si piegano",
+    "label": "Knees bend",
     "region": "knees"
    },
    {
     "id": "tempo",
-    "label": "Movimento troppo veloce",
+    "label": "Moving too fast",
     "region": "torso"
    }
   ],
@@ -289,35 +289,35 @@
  },
  {
   "id": "bench-jackknife",
-  "name": "Jackknife su panca",
+  "name": "Bench Jackknife",
   "muscles": [
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 1.0
    },
    {
-    "name": "Flessori anca",
+    "name": "Hip Flexors",
     "share": 0.8
    },
    {
-    "name": "Quadricipiti",
+    "name": "Quads",
     "share": 0.3
    }
   ],
   "mistakes": [
    {
     "id": "slouch",
-    "label": "La parte alta della schiena si curva",
+    "label": "Upper back slouches",
     "region": "back"
    },
    {
     "id": "half",
-    "label": "Ginocchia portate al petto solo in parte",
+    "label": "Knees do not reach the chest",
     "region": "hips"
    },
    {
     "id": "tempo",
-    "label": "Movimento troppo veloce",
+    "label": "Moving too fast",
     "region": "torso"
    }
   ],
@@ -326,39 +326,39 @@
  },
  {
   "id": "seated-good-morning",
-  "name": "Good Morning da seduti",
+  "name": "Seated Good Morning",
   "muscles": [
    {
-    "name": "Lombari",
+    "name": "Lower Back",
     "share": 1.0
    },
    {
-    "name": "Femorali",
+    "name": "Hamstrings",
     "share": 0.8
    },
    {
-    "name": "Glutei",
+    "name": "Glutes",
     "share": 0.6
    },
    {
-    "name": "Alta schiena",
+    "name": "Upper Back",
     "share": 0.3
    }
   ],
   "mistakes": [
    {
     "id": "back",
-    "label": "La schiena si curva",
+    "label": "Back rounds",
     "region": "back"
    },
    {
     "id": "half",
-    "label": "Discesa troppo corta",
+    "label": "Not lowering far enough",
     "region": "torso"
    },
    {
     "id": "tempo",
-    "label": "Movimento troppo veloce",
+    "label": "Moving too fast",
     "region": "torso"
    }
   ],
@@ -370,40 +370,40 @@
   "name": "Landmine Squat Jump",
   "muscles": [
    {
-    "name": "Quadricipiti",
+    "name": "Quads",
     "share": 1.0
    },
    {
-    "name": "Glutei",
+    "name": "Glutes",
     "share": 0.9
    },
    {
-    "name": "Polpacci",
+    "name": "Calves",
     "share": 0.7
    },
    {
-    "name": "Deltoidi anteriori",
+    "name": "Front Delts",
     "share": 0.3
    },
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 0.4
    }
   ],
   "mistakes": [
    {
     "id": "knees",
-    "label": "Le ginocchia cedono verso l’interno",
+    "label": "Knees cave in",
     "region": "knees"
    },
    {
     "id": "stiff",
-    "label": "Atterraggio a gambe rigide",
+    "label": "Landing on stiff legs",
     "region": "knees"
    },
    {
     "id": "lean",
-    "label": "Il busto cade in avanti",
+    "label": "Chest falls forward",
     "region": "torso"
    }
   ],
@@ -412,51 +412,51 @@
  },
  {
   "id": "landmine-romanian-deadlift",
-  "name": "Landmine Romanian Deadlift",
+  "name": "Landmine Single-Leg Romanian Deadlift",
   "muscles": [
    {
-    "name": "Femorali",
+    "name": "Hamstrings",
     "share": 1.0
    },
    {
-    "name": "Glutei",
+    "name": "Glutes",
     "share": 0.9
    },
    {
-    "name": "Lombari",
+    "name": "Lower Back",
     "share": 0.65
    },
    {
-    "name": "Adduttori",
+    "name": "Adductors",
     "share": 0.4
    },
    {
-    "name": "Avambracci",
+    "name": "Forearms",
     "share": 0.35
    },
    {
-    "name": "Alta schiena",
+    "name": "Upper Back",
     "share": 0.3
    },
    {
-    "name": "Abduttori",
+    "name": "Abductors",
     "share": 0.4
    }
   ],
   "mistakes": [
    {
     "id": "back",
-    "label": "La schiena si curva",
+    "label": "Back rounds",
     "region": "back"
    },
    {
     "id": "open",
-    "label": "Il bacino ruota verso l’alto",
+    "label": "Hips open up",
     "region": "hips"
    },
    {
     "id": "squat",
-    "label": "Il ginocchio si piega troppo",
+    "label": "Knee bends too much",
     "region": "knees"
    }
   ],
@@ -465,39 +465,39 @@
  },
  {
   "id": "landmine-rotation",
-  "name": "Landmine Rotations",
+  "name": "Landmine Rotation",
   "muscles": [
    {
-    "name": "Obliqui",
+    "name": "Obliques",
     "share": 1.0
    },
    {
-    "name": "Addominali",
+    "name": "Core",
     "share": 0.9
    },
    {
-    "name": "Deltoidi anteriori",
+    "name": "Front Delts",
     "share": 0.5
    },
    {
-    "name": "Deltoidi laterali",
+    "name": "Side Delts",
     "share": 0.3
    }
   ],
   "mistakes": [
    {
     "id": "arms",
-    "label": "Si muovono solo le braccia",
+    "label": "Only the arms move",
     "region": "torso"
    },
    {
     "id": "back",
-    "label": "La schiena si curva",
+    "label": "Back rounds",
     "region": "back"
    },
    {
     "id": "tempo",
-    "label": "Movimento troppo veloce",
+    "label": "Moving too fast",
     "region": "torso"
    }
   ],
@@ -506,35 +506,35 @@
  },
  {
   "id": "band-pull-apart",
-  "name": "Pull Apart con elastico",
+  "name": "Band Pull-Apart",
   "muscles": [
    {
-    "name": "Deltoidi posteriori",
+    "name": "Rear Delts",
     "share": 1.0
    },
    {
-    "name": "Alta schiena",
+    "name": "Upper Back",
     "share": 0.9
    },
    {
-    "name": "Trapezi",
+    "name": "Traps",
     "share": 0.4
    }
   ],
   "mistakes": [
    {
     "id": "shrug",
-    "label": "Le spalle salgono verso le orecchie",
+    "label": "Shoulders shrug up",
     "region": "shoulders"
    },
    {
     "id": "bent",
-    "label": "I gomiti si piegano troppo",
+    "label": "Elbows bend too much",
     "region": "elbows"
    },
    {
     "id": "arch",
-    "label": "La schiena si inarca",
+    "label": "Back arches",
     "region": "back"
    }
   ],
@@ -543,39 +543,39 @@
  },
  {
   "id": "behind-neck-lat-pulldown",
-  "name": "Lat Machine dietro la nuca",
+  "name": "Behind-the-Neck Lat Pulldown",
   "muscles": [
    {
-    "name": "Dorsali",
+    "name": "Lats",
     "share": 1.0
    },
    {
-    "name": "Alta schiena",
+    "name": "Upper Back",
     "share": 0.7
    },
    {
-    "name": "Bicipiti",
+    "name": "Biceps",
     "share": 0.6
    },
    {
-    "name": "Deltoidi posteriori",
+    "name": "Rear Delts",
     "share": 0.4
    }
   ],
   "mistakes": [
    {
     "id": "neck",
-    "label": "La testa si piega troppo in avanti",
+    "label": "Head bends too far forward",
     "region": "neck"
    },
    {
     "id": "slouch",
-    "label": "La parte alta della schiena si curva",
+    "label": "Upper back slouches",
     "region": "back"
    },
    {
     "id": "tempo",
-    "label": "Movimento troppo veloce",
+    "label": "Moving too fast",
     "region": "torso"
    }
   ],
