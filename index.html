@@ -40,6 +40,49 @@ td{border-bottom:1px solid #eee;padding:10px;text-align:center;font-size:1.1rem}
 .credits{background:#fff;border-radius:18px;box-shadow:0 12px 20px rgba(0,0,0,.1);padding:18px 22px;margin:0 0 30px;color:#2c3e50;font-size:.95rem;line-height:1.5}
 .credits h2{font-size:1.1rem;margin:0 0 6px}
 .credits p{margin:0 0 6px}
+/* Scheda D ed elenco esercizi */
+.tile{display:block;width:100%;height:100%;background-size:1000% 1000%}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 22px}
+.tools button,.big{font:bold 1rem -apple-system,system-ui,sans-serif;background:#fff;color:#2c3e50;border:1px solid #c9d1d9;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tools button.on,.big{background:#27ae60;border-color:#27ae60;color:#fff}
+.vuota{text-align:center;padding:30px 20px;color:#2c3e50}
+.ed input[type=text],.ed-titolo input{box-sizing:border-box;width:100%;text-align:left;font-size:16px;padding:9px 10px;margin-top:3px}
+.ed label,.ed-titolo label{display:block;font-size:.8rem;font-weight:bold;color:#5f6b76}
+.ed-titolo{padding:16px 18px}
+.ed .day-header{gap:10px;padding:12px 14px}
+.ed .day-header input{flex:1;min-width:0;font-weight:bold;margin:0}
+.ed-warm{padding:12px 14px;background:#eef2f7}
+.ed-ex{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eee}
+.ed-ex .thumb3d{flex:none}
+.ed-campi{flex:1;min-width:0;display:grid;grid-template-columns:2fr 1fr;gap:8px 12px}
+.ed-btn{display:flex;gap:5px;flex:none}
+.ed-btn button{width:40px;height:40px;font-size:1.1rem;border:1px solid #c9d1d9;border-radius:8px;background:#fff;color:#2c3e50;cursor:pointer;padding:0}
+.ed-btn button:disabled{opacity:.35;cursor:default}
+.ed-add{display:block;width:calc(100% - 28px);margin:14px;padding:13px;font:bold 1rem -apple-system,system-ui,sans-serif;color:#1c7c43;background:#eefaf2;border:2px dashed #27ae60;border-radius:10px;cursor:pointer}
+.ed-add.giorno{width:100%;margin:0 0 30px;background:#fff}
+.ed-nulla{padding:18px;margin:0;text-align:center;color:#5f6b76}
+#elenco{position:fixed;inset:0;z-index:1500;background:#f4f4f9;overflow-y:auto;color:#2c3e50}
+#elenco[hidden]{display:none}
+.el-head{position:sticky;top:0;z-index:2;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12);padding:10px max(14px,calc(50% - 560px));display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:center}
+.el-top{grid-column:1/-1;display:flex;align-items:center}
+.el-top h2{flex:1;font-size:1.2rem;margin:0}
+.el-close{background:none;border:0;font-size:34px;line-height:1;color:#2c3e50;cursor:pointer;padding:0 8px}
+.el-dest{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:.9rem;white-space:nowrap}
+.el-head select,.el-head input{box-sizing:border-box;width:100%;min-width:0;font-size:16px;padding:9px;border:1px solid #c9d1d9;border-radius:8px;background:#fff;color:#2c3e50;text-align:left}
+.el-filtri{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-height:500px){.el-head{position:static}}
+#elConta{grid-column:1/-1;font-size:.85rem;font-weight:bold;color:#1c7c43}
+#elLista{max-width:1120px;margin:0 auto;padding:6px 14px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+#elLista h3,#elLista>p{grid-column:1/-1;margin:16px 0 0}
+.el-voce{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e7eb;border-radius:12px;padding:8px;content-visibility:auto;contain-intrinsic-size:auto 100px}
+.el-voce .thumb3d{flex:none;width:84px;height:84px}
+.el-testo{flex:1;min-width:0;overflow-wrap:break-word}
+.el-testo b,.el-testo em,.el-testo small{display:block}
+.el-testo em{font-size:.85rem;color:#5f6b76;font-style:normal}
+.el-testo small{margin-top:3px;color:#5f6b76}
+.el-piu{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#1f8f4d;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.el-piu:disabled{background:#e2e8e4;color:#1c7c43;cursor:default}
+.tools button:focus-visible,.ed-btn button:focus-visible,.ed-add:focus-visible,.el-piu:focus-visible,.el-close:focus-visible,.big:focus-visible{outline:3px solid #3498db;outline-offset:2px}
 /* Riga Totale Gialla */
 .total-row { background: #ffff00 !important; font-weight: bold; }
 .total-label { text-align: right; padding-right: 20px; color: #000; text-transform: uppercase; font-size: 0.85rem; }
@@ -77,7 +120,7 @@ display: flex; flex-direction: column; align-items: center; gap: 8px;
 .modal-content img{width:100%;border-radius:12px}
 .close-btn{color:white;font-size:40px;position:absolute;top:-50px;right:0;cursor:pointer}
 @media print{
-#globalBar,.print-container,#modal,#modal3d,.video-link,.thumb3d,.credits{display:none!important}
+#globalBar,.print-container,#modal,#modal3d,#elenco,.tools,.video-link,.thumb3d,.credits{display:none!important}
 input{border:0;background:none}
 .ex-name{text-decoration:none;color:black}
 .day-header{background:#fff!important;color:#000!important;font-weight:bold;border-bottom:2px solid #000}
@@ -99,6 +142,11 @@ th:nth-child(1){width:27%}th:nth-child(2){width:14%}th:nth-child(3){width:19%}th
 td input{width:100%;max-width:44px;box-sizing:border-box;padding:6px 1px;font-size:16px;-moz-appearance:textfield}
 td input::-webkit-inner-spin-button{display:none}
 #workoutSelector{max-width:95%}
+.tools{gap:8px}.tools button{font-size:.88rem;padding:10px 11px}
+.ed-ex{flex-wrap:wrap}.ed-campi{grid-template-columns:1fr}.ed-ex .ed-btn{width:100%;justify-content:flex-end}
+.ed .day-header{flex-wrap:wrap}.ed .day-header input{flex-basis:100%}.ed .day-header .ed-btn{margin-left:auto}
+.el-dest,#elCerca{grid-column:1/-1}
+#elLista{grid-template-columns:1fr;padding:4px 10px 40px}
 .total-label{padding-right:8px;font-size:.75rem}.total-value{font-size:.8rem;overflow-wrap:normal}.vol-display{font-size:.8rem}
 }
 </style>
@@ -110,9 +158,11 @@ td input::-webkit-inner-spin-button{display:none}
         <option value="schedaA">Scheda A: Multifrequenza Standard</option>
         <option value="schedaB">Scheda B: Multifrequenza V-Athlete</option>
         <option value="schedaC">Scheda C: Programma 4 Settimane REA</option>
+        <option value="schedaD">Scheda D: Personalizzata</option>
     </select>
 </div>
 <h1 id="mainTitle" style="text-align:center; color:#2c3e50; margin-top:20px;">Workout Tracker</h1>
+<div id="tools" class="tools"></div>
 <div id="app"></div>
 <div class="print-container">
 <button class="print-btn" onclick="window.print()">🖨️ Stampa Scheda Attuale</button>
@@ -123,6 +173,19 @@ td input::-webkit-inner-spin-button{display:none}
 <p>Le animazioni 3D degli esercizi sono di <a href="https://cihataykas.github.io/talktofit-3d-exercises/" target="_blank" rel="noopener">TalktoFit 3D Exercises</a>, progetto open source di Mustafa Cihat Aykaş per l'app <a href="https://talktofit.app" target="_blank" rel="noopener">TalktoFit</a>. Grazie per averlo reso disponibile a tutti!</p>
 <p>Codice e modelli: <a href="https://github.com/cihataykas/talktofit-3d-exercises" target="_blank" rel="noopener">GitHub</a>, licenza MIT. Macchine e panche: <a href="https://github.com/devteamdrew/gym3d" target="_blank" rel="noopener">gym3d</a>, licenza MIT. Quindici esercizi mancanti sono stati aggiunti con lo stesso motore di movimento. <a href="IMG/3D/LICENSE.txt" target="_blank">Testo delle licenze</a>.</p>
 </section>
+<div id="elenco" role="dialog" aria-modal="true" aria-labelledby="elencoTitolo" hidden>
+<div class="el-head">
+<div class="el-top"><h2 id="elencoTitolo">Elenco esercizi 3D</h2><button class="el-close" onclick="closeElenco()" aria-label="Chiudi l'elenco">×</button></div>
+<label class="el-dest">Aggiungi a <select id="elDest" onchange="destD=this.value;drawElenco()"></select></label>
+<input type="search" id="elCerca" placeholder="Cerca, es. panca manubri" aria-label="Cerca un esercizio" oninput="filtraElenco()">
+<div class="el-filtri">
+<select id="elGruppo" aria-label="Gruppo muscolare" onchange="filtraElenco()"><option value="">Tutti i gruppi</option></select>
+<select id="elAttrezzo" aria-label="Attrezzo" onchange="filtraElenco()"><option value="">Tutti gli attrezzi</option></select>
+</div>
+<div id="elConta" role="status"></div>
+</div>
+<div id="elLista"></div>
+</div>
 <div id="modal3d" role="dialog" aria-modal="true" aria-labelledby="title3d" onclick="if(event.target===this)close3D()">
 <div class="box3d">
 <div class="head3d"><div id="title3d"></div><button id="close3d" onclick="close3D()" aria-label="Chiudi">×</button></div>
@@ -138,6 +201,7 @@ td input::-webkit-inner-spin-button{display:none}
 <img id="exImage">
 </div>
 </div>
+<script src="3D/elenco.js"></script>
 <script>
 // --- DATABASE DEI WORKOUTS ---
 // Link "Video" generico: ricerca YouTube per gli esercizi senza un link dedicato
@@ -501,14 +565,223 @@ const allWorkouts = {
         ]
     }
 };
+
+/* ===== SCHEDA D: personalizzabile ===== */
+const esc = x => String(x).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const CATALOGO = new Map(typeof ELENCO_3D === 'undefined' ? [] : ELENCO_3D.map((r, n) => [r[0], {id: r[0], nome: r[1], ita: r[2], muscoli: r[3], attrezzo: r[4], gruppo: r[5], animata: r[6] & 1, mio: r[6] & 2, n}]));
+const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const DATI_D = ['weight', 'reps'];
+let editD = false;
+let planD = leggiPiano(localStorage.getItem('schedaD-plan'));
+let destD = '';
+// Controlla un piano letto dal browser o da un file: tiene solo ciò che riconosce
+function pulisciPiano(p){
+    const testo = (v, def, max) => typeof v === 'string' ? v.slice(0, max) : def;
+    const usati = new Set();
+    const uid = v => { const u = /^[a-z0-9]{1,24}$/.test(v) && !usati.has(v) ? v : nuovoId(); usati.add(u); return u; };
+    if (!p || !Array.isArray(p.days)) return null;
+    return {title: testo(p.title, 'La mia scheda', 80), days: p.days.filter(d => d && Array.isArray(d.ex)).map(d => ({
+        uid: uid(d.uid), name: testo(d.name, 'Giorno', 80), warm: testo(d.warm, '', 200),
+        ex: d.ex.filter(x => x && CATALOGO.has(x.id)).map(x => ({uid: uid(x.uid), id: x.id, name: testo(x.name, CATALOGO.get(x.id).nome, 100), target: testo(x.target, '', 40)}))
+    }))};
+}
+function leggiPiano(txt){
+    try { return pulisciPiano(JSON.parse(txt)) || {title: 'La mia scheda', days: []}; }
+    catch { return {title: 'La mia scheda', days: []}; }
+}
+// Se l'elenco non si è caricato il piano letto è incompleto: non va sovrascritto
+function salvaPiano(){ if (CATALOGO.size) localStorage.setItem('schedaD-plan', JSON.stringify(planD)); }
+function syncD(){
+    allWorkouts.schedaD = {title: planD.title || 'La mia scheda', days: planD.days.map(d => ({day: d.name, warm: d.warm,
+        ex: d.ex.map(x => [x.name, x.target, '', '', (CATALOGO.get(x.id).mio ? '+' : '') + x.id])}))};
+    document.querySelector('#workoutSelector option[value=schedaD]').textContent = 'Scheda D: ' + (planD.days.length ? planD.title || 'La mia scheda' : 'Personalizzata');
+}
+// Nella Scheda D i dati seguono l'esercizio (uid), così restano giusti anche se cambia l'ordine
+function dataKey(tipo, d, i){
+    if (currentWorkoutID !== 'schedaD') return `${currentWorkoutID}-${tipo}-${d}` + (i === undefined ? '' : `-${i}`);
+    const g = planD.days[d];
+    return `schedaD-${tipo}-${i === undefined ? g.uid : g.ex[i].uid}`;
+}
+function miniatura(id){
+    const c = CATALOGO.get(id);
+    if (c.animata) return `<img src="IMG/3D/${id}.webp" width="96" height="96" loading="lazy" alt="">`;
+    return foglio(c.n);
+}
+function foglio(n){
+    const p = n % 100;
+    return `<i class="tile" style="background-image:url(IMG/3D/elenco-${Math.floor(n / 100) + 1}.webp);background-position:${p % 10 / 9 * 100}% ${Math.floor(p / 10) / 9 * 100}%"></i>`;
+}
+function drawTools(){
+    const D = currentWorkoutID === 'schedaD', pieno = planD.days.length > 0;
+    document.getElementById('tools').innerHTML = `<button onclick="openElenco()">🔍 Elenco esercizi 3D</button>` + (D ? (pieno ? `<button class="${editD ? 'on' : ''}" onclick="toggleEditD()">${editD ? '✓ Fine modifiche' : '✏️ Modifica scheda'}</button><button onclick="esportaD()">💾 Salva su file</button>` : '')
+        + `<button onclick="document.getElementById('fileD').click()">📂 Carica da file</button><input type="file" id="fileD" accept=".json,application/json" hidden onchange="importaD(this)">` : '');
+}
+function toggleEditD(){ editD = !editD; render(); }
+function renderEditD(){
+    const app = document.getElementById('app');
+    document.getElementById('workoutSelector').value = 'schedaD';
+    document.getElementById('mainTitle').innerText = planD.title || 'La mia scheda';
+    if (!CATALOGO.size) { app.innerHTML = '<div class="day-card vuota"><h2>Elenco non disponibile</h2><p>Non riesco a caricare il file 3D/elenco.js. La tua scheda è al sicuro: ricarica la pagina.</p></div>'; return; }
+    let kg = 0;
+    planD.days.forEach(d => d.ex.forEach(x => kg += (parseFloat(localStorage.getItem('schedaD-weight-' + x.uid)) * parseFloat(localStorage.getItem('schedaD-reps-' + x.uid))) || 0));
+    document.getElementById('globalTotal').innerText = kg.toFixed(1);
+    if (!planD.days.length) {
+        app.innerHTML = `<div class="day-card vuota"><h2>Crea la tua scheda</h2><p>Aggiungi i giorni che vuoi, poi scegli gli esercizi dall'elenco 3D.</p><button class="big" onclick="addDay()">+ Aggiungi il primo giorno</button></div>`;
+        return;
+    }
+    const frecce = (f, a, n, tot, cosa) => `<button onclick="${f}(${a},-1)" ${n === 0 ? 'disabled' : ''} aria-label="Sposta su: ${cosa}">↑</button><button onclick="${f}(${a},1)" ${n === tot - 1 ? 'disabled' : ''} aria-label="Sposta giù: ${cosa}">↓</button>`;
+    app.innerHTML = `<div class="day-card ed-titolo"><label>Nome della scheda<input type="text" maxlength="80" value="${esc(planD.title)}" oninput="planD.title=this.value;salvaPiano();syncD();document.getElementById('mainTitle').innerText=this.value||'La mia scheda'"></label></div>`
+    + planD.days.map((g, d) => `<div class="day-card ed" id="ed-${d}">
+        <div class="day-header" style="cursor:default"><input type="text" maxlength="80" aria-label="Nome del giorno ${d + 1}" value="${esc(g.name)}" oninput="planD.days[${d}].name=this.value;salvaPiano()">
+            <span class="ed-btn">${frecce('moveDay', d, d, planD.days.length, esc(g.name))}<button onclick="delDay(${d})" aria-label="Elimina giorno: ${esc(g.name)}">🗑</button></span></div>
+        <label class="ed-warm">Riscaldamento<input type="text" maxlength="200" placeholder="es. Jumping Jacks 2 min" value="${esc(g.warm)}" oninput="planD.days[${d}].warm=this.value;salvaPiano()"></label>
+        ${g.ex.map((x, i) => `<div class="ed-ex">
+            <button type="button" class="thumb3d" onclick="open3D(${d},${i})" aria-label="Apri in 3D: ${esc(x.name)}">${miniatura(x.id)}<span>3D</span></button>
+            <div class="ed-campi"><label>Esercizio<input type="text" maxlength="100" value="${esc(x.name)}" oninput="planD.days[${d}].ex[${i}].name=this.value;salvaPiano();syncD()"></label>
+            <label>Serie x ripetizioni<input type="text" maxlength="40" value="${esc(x.target)}" oninput="planD.days[${d}].ex[${i}].target=this.value;salvaPiano()"></label></div>
+            <span class="ed-btn">${frecce('moveEx', `${d},${i}`, i, g.ex.length, esc(x.name))}<button onclick="delEx(${d},${i})" aria-label="Elimina esercizio: ${esc(x.name)}">🗑</button></span>
+        </div>`).join('') || '<p class="ed-nulla">Nessun esercizio in questo giorno.</p>'}
+        <button class="ed-add" onclick="openElenco('${g.uid}')">+ Aggiungi esercizi</button>
+    </div>`).join('') + `<button class="ed-add giorno" onclick="addDay()">+ Aggiungi giorno</button>`;
+}
+function creaGiorno(){
+    const g = {uid: nuovoId(), name: `Giorno ${planD.days.length + 1}`, warm: '', ex: []};
+    planD.days.push(g);
+    return g;
+}
+function addDay(){
+    creaGiorno(); salvaPiano(); editD = true; render();
+    const c = document.getElementById(`ed-${planD.days.length - 1}`);
+    c.scrollIntoView({block: 'center'}); c.querySelector('.day-header input').select();
+}
+function sposta(l, i, v){ const [x] = l.splice(i, 1); l.splice(i + v, 0, x); salvaPiano(); render(); }
+function moveDay(d, v){ sposta(planD.days, d, v); document.getElementById(`ed-${d + v}`).scrollIntoView({block: 'nearest'}); }
+function moveEx(d, i, v){ sposta(planD.days[d].ex, i, v); }
+function togliDati(x){ DATI_D.forEach(k => localStorage.removeItem(`schedaD-${k}-${x.uid}`)); }
+function delEx(d, i){
+    const x = planD.days[d].ex[i];
+    if (DATI_D.some(k => localStorage.getItem(`schedaD-${k}-${x.uid}`)) && !confirm(`Eliminare "${x.name}" con i chili e le ripetizioni salvati?`)) return;
+    planD.days[d].ex.splice(i, 1); togliDati(x); salvaPiano(); render();
+}
+function delDay(d){
+    const g = planD.days[d];
+    if ((g.ex.length || localStorage.getItem('schedaD-notes-' + g.uid)) && !confirm(`Eliminare "${g.name}" con tutti i suoi esercizi e dati?`)) return;
+    planD.days.splice(d, 1); g.ex.forEach(togliDati); localStorage.removeItem('schedaD-notes-' + g.uid); salvaPiano(); render();
+}
+// Salva e carica: serve per portare la scheda su un altro dispositivo
+function esportaD(){
+    const dati = {};
+    planD.days.forEach(g => {
+        const n = localStorage.getItem('schedaD-notes-' + g.uid); if (n) dati['notes-' + g.uid] = n;
+        g.ex.forEach(x => DATI_D.forEach(k => { const v = localStorage.getItem(`schedaD-${k}-${x.uid}`); if (v) dati[`${k}-${x.uid}`] = v; }));
+    });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({tipo: 'workouts-tracker-scheda-d', piano: planD, dati}, null, 1)], {type: 'application/json'}));
+    a.download = 'scheda-personalizzata.json';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+async function importaD(inp){
+    const f = inp.files[0]; inp.value = '';
+    if (!f) return;
+    let j = null, p = null;
+    try { j = JSON.parse(await f.text()); p = j.tipo === 'workouts-tracker-scheda-d' ? pulisciPiano(j.piano) : null; } catch {}
+    if (!p) return alert('Questo file non contiene una Scheda D valida. La scheda attuale non è stata modificata.');
+    if (planD.days.length && !confirm('La Scheda D attuale, con i suoi dati, verrà sostituita da quella del file. Continuare?')) return;
+    planD.days.forEach(g => { g.ex.forEach(togliDati); localStorage.removeItem('schedaD-notes-' + g.uid); });
+    planD = p; salvaPiano();
+    const dati = j.dati && typeof j.dati === 'object' ? j.dati : {};
+    planD.days.forEach(g => {
+        if (typeof dati['notes-' + g.uid] === 'string') localStorage.setItem('schedaD-notes-' + g.uid, dati['notes-' + g.uid]);
+        g.ex.forEach(x => DATI_D.forEach(k => { const v = dati[`${k}-${x.uid}`]; if (v !== undefined && isFinite(v)) localStorage.setItem(`schedaD-${k}-${x.uid}`, String(v)); }));
+    });
+    editD = false; render();
+}
+/* ===== Elenco esercizi 3D ===== */
+// Parole italiane -> parole dei nomi inglesi. Le radici bastano: "affond" vale per affondo e affondi
+const PAROLE = {cavo: ['cavi', 'cable'], panc: ['bench', 'panca'], piana: ['bench press', 'piana'], inclinat: ['incline'], declinat: ['decline'], affond: ['lunge'], stacc: ['deadlift'], rumen: ['romanian'], remat: ['row'], trazion: ['pull up', 'chin up'], alzat: ['raise'], lateral: ['lateral', 'side'], frontal: ['front'], croc: ['fly'], spint: ['press'], distension: ['press'], lento: ['overhead press', 'military press'], pressa: ['press'], piegament: ['push up'], flession: ['push up'], parallel: ['dip', 'parallel'], scrollat: ['shrug'], pont: ['bridge', 'hip thrust'], polpacc: ['calf', 'polpacci'], cors: ['run'], bici: ['cycling', 'bike', 'ride'], ciclism: ['cycling', 'bike', 'ride'], cyclette: ['bike', 'cycling'], nuot: ['swim'], cord: ['rope'], salt: ['jump', 'hop', 'bound'], pols: ['wrist'], coll: ['neck'], strett: ['close grip', 'narrow', 'diamond'], larg: ['wide'], sedut: ['seated'], pied: ['standing', 'foot', 'feet'], sdraiat: ['lying', 'laying'], monopodalic: ['single leg'], bracci: ['arm'], gamb: ['leg'], rotazion: ['rotation', 'twist'], allungament: ['stretch'], vogator: ['rowing'], camminat: ['walk', 'carry'], estension: ['extension'], girat: ['clean'], strapp: ['snatch'], slanci: ['jerk'], palla: ['ball'], disc: ['plate'], ellittic: ['elliptical'], scal: ['stair'], tapis: ['treadmill'], ruot: ['wheel'], nuca: ['behind the neck', 'behind neck', 'overhead tricep'], martell: ['hammer'], laterale: ['lateral', 'side'], addominal: ['crunch', 'sit up', 'plank', 'addominali'], femoral: ['femorali', 'leg curl'], gomm: ['band'], trx: ['suspension'], glute: ['glutei', 'glute'], pett: ['petto'], schien: ['schiena', 'dorsali', 'back']};
+const norma = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+CATALOGO.forEach(c => c.testo = ' ' + norma([c.nome, c.ita, c.muscoli[0], c.attrezzo, c.gruppo].join(' ')) + ' ');
+function trova(c, parole){
+    return parole.every(p => {
+        const radice = p.length > 4 ? p.replace(/[aeio]+$/, '') : p;
+        if (c.testo.includes(' ' + p) || (radice.length > 3 && c.testo.includes(' ' + radice))) return true;
+        const k = PAROLE[p] || PAROLE[radice] || PAROLE[radice.replace(/h$/, '')];
+        return !!k && k.some(x => c.testo.includes(' ' + x));
+    });
+}
+let openerElenco = null;
+function openElenco(uid){
+    openerElenco = document.activeElement;
+    if (uid) destD = uid;
+    if (!planD.days.some(g => g.uid === destD)) destD = planD.days.length ? planD.days[0].uid : 'nuovo';
+    const G = document.getElementById('elGruppo'), A = document.getElementById('elAttrezzo');
+    if (G.length === 1) {
+        const voci = k => [...new Set([...CATALOGO.values()].map(c => c[k]))];
+        voci('gruppo').forEach(v => G.add(new Option(v, v)));
+        voci('attrezzo').sort((a, b) => a.localeCompare(b, 'it')).forEach(v => A.add(new Option(v, v)));
+    }
+    document.querySelectorAll('body > *:not(#elenco):not(#modal3d):not(script)').forEach(x => x.inert = true);
+    document.getElementById('elenco').hidden = false;
+    document.body.style.overflow = 'hidden';
+    drawElenco();
+    document.querySelector('.el-close').focus();
+}
+function closeElenco(){
+    document.getElementById('elenco').hidden = true;
+    document.querySelectorAll('body > *').forEach(x => x.inert = false);
+    document.body.style.overflow = '';
+    if (currentWorkoutID === 'schedaD') { const y = scrollY; render(); scrollTo(0, y); }
+    if (openerElenco && openerElenco.isConnected) openerElenco.focus();
+}
+function drawDest(){
+    const sel = document.getElementById('elDest');
+    sel.innerHTML = planD.days.map((g, d) => `<option value="${g.uid}">${esc(g.name || 'Giorno ' + (d + 1))} (${g.ex.length})</option>`).join('') + '<option value="nuovo">+ Nuovo giorno</option>';
+    sel.value = destD;
+}
+function drawElenco(){
+    drawDest();
+    const giorno = planD.days.find(g => g.uid === destD), dentro = new Set(giorno ? giorno.ex.map(x => x.id) : []);
+    const parole = norma(document.getElementById('elCerca').value).split(' ').filter(p => p && !['con', 'su', 'da', 'di', 'a', 'al', 'alla', 'in', 'e', 'il', 'la', 'per', 'avanti'].includes(p));
+    const gr = document.getElementById('elGruppo').value, at = document.getElementById('elAttrezzo').value;
+    const ris = [...CATALOGO.values()].filter(c => (!gr || c.gruppo === gr) && (!at || c.attrezzo === at) && trova(c, parole));
+    document.getElementById('elConta').textContent = !CATALOGO.size ? 'Elenco non caricato: manca il file 3D/elenco.js.' : ris.length === 1 ? '1 esercizio' : `${ris.length} esercizi`;
+    let ultimo = '';
+    document.getElementById('elLista').innerHTML = ris.map(c => {
+        const titolo = c.gruppo !== ultimo ? `<h3>${ultimo = c.gruppo}</h3>` : '';
+        return titolo + `<div class="el-voce"><button type="button" class="thumb3d" onclick="vedi3D('${c.id}')" aria-label="Apri in 3D: ${esc(c.nome)}">${foglio(c.n)}<span>3D</span></button>
+            <div class="el-testo"><b>${esc(c.ita || c.nome)}</b>${c.ita ? `<em>${esc(c.nome)}</em>` : ''}<small>${c.muscoli.slice(0, 3).join(', ')} · ${c.attrezzo}</small></div>
+            <button type="button" class="el-piu" data-id="${c.id}" ${dentro.has(c.id) ? 'disabled' : `onclick="aggiungi('${c.id}')"`} aria-label="${dentro.has(c.id) ? 'Già inserito' : 'Aggiungi'}: ${esc(c.nome)}">${dentro.has(c.id) ? '✓' : '+'}</button></div>`;
+    }).join('') || '<p class="ed-nulla">Nessun esercizio trovato. Prova con una parola diversa o togli un filtro.</p>';
+}
+function filtraElenco(){ drawElenco(); document.getElementById('elenco').scrollTop = 0; }
+function vedi3D(id){ const c = CATALOGO.get(id); show3D(c.ita || c.nome, (c.mio ? '+' : '') + id); }
+function aggiungi(id){
+    const c = CATALOGO.get(id);
+    const g = planD.days.find(x => x.uid === destD) || creaGiorno();
+    destD = g.uid;
+    g.ex.push({uid: nuovoId(), id, name: c.ita || c.nome, target: c.gruppo === 'Cardio' ? '10 min' : c.gruppo === 'Mobilità e stretching' ? '30 sec' : '3 x 10-12'});
+    salvaPiano(); syncD(); drawDest();
+    const b = document.querySelector(`.el-piu[data-id="${id}"]`);
+    b.disabled = true; b.textContent = '✓'; b.setAttribute('aria-label', 'Già inserito: ' + c.nome);
+    document.getElementById('elConta').textContent = `"${c.ita || c.nome}" aggiunto a ${g.name || 'giorno'} della Scheda D`;
+}
+
 let currentWorkoutID = localStorage.getItem('selectedWorkout') || 'schedaA';
+if (currentWorkoutID !== 'schedaD' && !allWorkouts[currentWorkoutID]) currentWorkoutID = 'schedaA';
 function changeWorkout(id) {
     currentWorkoutID = id;
+    editD = false;
     localStorage.setItem('selectedWorkout', id);
     render();
 }
 function render(){
+    syncD();
+    drawTools();
+    if (currentWorkoutID === 'schedaD' && (editD || !planD.days.length || !CATALOGO.size)) return renderEditD();
     const app = document.getElementById('app');
+    const isD = currentWorkoutID === 'schedaD';
+    // I testi della Scheda D li scrive l'utente: vanno resi innocui prima di metterli nell'HTML
+    const t = isD ? esc : x => x;
     const workoutData = allWorkouts[currentWorkoutID];
     document.getElementById('mainTitle').innerText = workoutData.title;
     document.getElementById('workoutSelector').value = currentWorkoutID;
@@ -518,11 +791,11 @@ function render(){
     workoutData.days.forEach((w, d) => {
         const dayImgSrc = w.dayImg || 'IMG/default-day.jpg';
         let html = `<div class="day-card">
-            <div class="day-header" onclick="openImage('${w.day}','${dayImgSrc}')">
-                <img class="day-thumb" src="${dayImgSrc}" alt="${w.day}" onerror="this.style.display='none';this.parentNode.onclick=null;this.parentNode.style.cursor='default'">
-                <span class="day-title">${w.day}</span>
+            ${isD ? '<div class="day-header" style="cursor:default">' : `<div class="day-header" onclick="openImage('${w.day}','${dayImgSrc}')">
+                <img class="day-thumb" src="${dayImgSrc}" alt="${w.day}" onerror="this.style.display='none';this.parentNode.onclick=null;this.parentNode.style.cursor='default'">`}
+                <span class="day-title">${t(w.day)}</span>
             </div>
-            <div class="warmup">${w.warm}</div>
+            ${isD && !w.warm ? '' : `<div class="warmup">${t(w.warm)}</div>`}
             <table>
                 <thead>
                     <tr>
@@ -539,20 +812,20 @@ function render(){
         let dayTot = 0;
         w.ex.forEach((e, i) => {
             // NOTA: La chiave di salvataggio ora include l'ID del workout per non sovrascrivere i dati
-            const wv = localStorage.getItem(`${currentWorkoutID}-weight-${d}-${i}`) || '';
-            const rv = localStorage.getItem(`${currentWorkoutID}-reps-${d}-${i}`) || '';
+            const wv = localStorage.getItem(dataKey('weight', d, i)) || '';
+            const rv = localStorage.getItem(dataKey('reps', d, i)) || '';
             const vol = (wv && rv) ? (parseFloat(wv) * parseFloat(rv)) : 0;
             dayTot += vol;
             const manualLink = e[3] || "#";
             const id3d = (e[4] || '').replace(/^[~+]/, '');
             const media = id3d
-                ? `<button type="button" class="thumb3d" onclick="open3D(${d},${i})" aria-label="Apri in 3D: ${e[0]}"><img src="IMG/3D/${id3d}.webp" width="96" height="96" loading="lazy" alt=""><span>3D</span></button>`
+                ? `<button type="button" class="thumb3d" onclick="open3D(${d},${i})" aria-label="Apri in 3D: ${t(e[0])}">${isD ? miniatura(id3d) : `<img src="IMG/3D/${id3d}.webp" width="96" height="96" loading="lazy" alt="">`}<span>3D</span></button>`
                 : manualLink !== "#" ? `<a href="${manualLink}" target="_blank" class="video-link">Video</a>` : '-';
             // Il nome apre la foto; se la foto manca apre il 3D
             const nameAction = e[2] ? `openPhoto(${d},${i})` : id3d ? `open3D(${d},${i})` : '';
             html += `<tr class="${e[0].includes('ALT:') ? 'alt-row' : ''}">
-                <td class="td-ex"><span class="ex-name" ${nameAction ? `onclick="${nameAction}"` : 'style="cursor:default;text-decoration:none"'}>${e[0]}</span></td>
-                <td style="color:#7f8c8d; font-size:0.8rem">${e[1]}</td>
+                <td class="td-ex"><span class="ex-name" ${nameAction ? `onclick="${nameAction}"` : 'style="cursor:default;text-decoration:none"'}>${t(e[0])}</span></td>
+                <td style="color:#7f8c8d; font-size:0.8rem">${t(e[1])}</td>
                 <td>${media}</td>
                 <td><input type="number" id="w-${d}-${i}" value="${wv}" oninput="updateValues(${d},${i})"></td>
                 <td><input type="number" id="r-${d}-${i}" value="${rv}" oninput="updateValues(${d},${i})"></td>
@@ -561,7 +834,7 @@ function render(){
         });
      
 // Recupero Note salvate
-        const savedNote = localStorage.getItem(`${currentWorkoutID}-notes-${d}`) || '';
+        const savedNote = localStorage.getItem(dataKey('notes', d)) || '';
  html += `</tbody>
             <tfoot>
                 <tr class="total-row">
@@ -573,7 +846,7 @@ function render(){
 <div class="notes-container">
                 <span class="notes-label">Note e sensazioni del giorno:</span>
                 <textarea class="notes-textarea" placeholder="Scrivi qui com'è andato l'allenamento..." 
-                    oninput="saveNote(${d}, this.value)">${savedNote}</textarea>
+                    oninput="saveNote(${d}, this.value)">${t(savedNote)}</textarea>
             </div>
 </div>`;
        
@@ -594,14 +867,14 @@ function updateValues(d, i){
         vDisplay.innerText = "0.0";
     }
     // Salvataggio con prefisso della scheda attuale
-    localStorage.setItem(`${currentWorkoutID}-weight-${d}-${i}`, wInput.value);
-    localStorage.setItem(`${currentWorkoutID}-reps-${d}-${i}`, rInput.value);
+    localStorage.setItem(dataKey('weight', d, i), wInput.value);
+    localStorage.setItem(dataKey('reps', d, i), rInput.value);
     updateDayTotal(d);
     updateGlobalTotal();
 }
 // Funzione specifica per salvare le note
 function saveNote(d, val) {
-    localStorage.setItem(`${currentWorkoutID}-notes-${d}`, val);
+    localStorage.setItem(dataKey('notes', d), val);
 }
 function updateDayTotal(d){
     let t = 0;
@@ -630,14 +903,17 @@ function openPhoto(d, i){
 let opener3D = null;
 function open3D(d, i){
     const e = allWorkouts[currentWorkoutID].days[d].ex[i];
+    show3D(e[0], e[4]);
+}
+function show3D(titolo, codice){
     opener3D = document.activeElement;
-    document.getElementById('title3d').innerText = e[0];
-    document.getElementById('similar3d').style.display = e[4].startsWith('~') ? '' : 'none';
+    document.getElementById('title3d').innerText = titolo;
+    document.getElementById('similar3d').style.display = codice.startsWith('~') ? '' : 'none';
     // Un iframe nuovo ogni volta: non sporca la cronologia del browser
     const f = document.createElement('iframe');
-    f.title = 'Animazione 3D: ' + e[0];
-    const mine = e[4].startsWith('+');
-    f.src = (mine ? '3D/index.html' : SITO_3D) + '#' + e[4].replace(/^[~+]/, '') + '/male';
+    f.title = 'Animazione 3D: ' + titolo;
+    const mine = codice.startsWith('+');
+    f.src = (mine ? '3D/index.html' : SITO_3D) + '#' + codice.replace(/^[~+]/, '') + '/male';
     document.getElementById('frame3d').classList.toggle('mine', mine);
     document.getElementById('frame3d').replaceChildren(f);
     document.getElementById('modal3d').classList.add('open');
@@ -647,11 +923,13 @@ function open3D(d, i){
 function close3D(){
     document.getElementById('modal3d').classList.remove('open');
     document.getElementById('frame3d').replaceChildren();
-    document.body.style.overflow = '';
+    document.body.style.overflow = document.getElementById('elenco').hidden ? '' : 'hidden';
     if (opener3D) opener3D.focus();
 }
 document.addEventListener('keydown', ev => {
-    if (ev.key === 'Escape' && document.getElementById('modal3d').classList.contains('open')) close3D();
+    if (ev.key !== 'Escape') return;
+    if (document.getElementById('modal3d').classList.contains('open')) close3D();
+    else if (!document.getElementById('elenco').hidden) closeElenco();
 });
 function openImage(t,s){
 
